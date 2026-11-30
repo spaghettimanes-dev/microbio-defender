@@ -1,50 +1,86 @@
 <!DOCTYPE html>
 <html lang="zh-TW"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>抗生素基地保衛戰 Microbio Defender</title>
+<title>微生物前線保衛戰 — Microbio Frontier Defender</title>
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
-body{margin:0;background:#05080d;color:#e6edf3;font:14px system-ui,sans-serif;display:flex;justify-content:center;height:100dvh;overflow:hidden;user-select:none}
-#app{width:100%;max-width:460px;height:100dvh;background:#0d121a;display:flex;flex-direction:column;position:relative}
-#hud{display:flex;justify-content:space-between;padding:6px 10px;background:#111827;font-weight:700}
-#mu{background:none;border:0;color:inherit;font-size:17px;padding:0 2px;cursor:pointer}
-#wv{text-align:center;font-size:12px;font-weight:700;padding:3px;background:#064e3b;color:#6ee7b7}
-#bf{flex:1;position:relative;overflow:hidden;background:radial-gradient(ellipse 38px 22px at 20% 14%,#5a2f2038 0 60%,#fff3 64% 74%,#0000 78%),radial-gradient(ellipse 58px 32px at 76% 33%,#5a2f2038 0 60%,#fff3 64% 74%,#0000 78%),radial-gradient(ellipse 30px 18px at 42% 58%,#5a2f2038 0 60%,#fff3 64% 74%,#0000 78%),radial-gradient(ellipse 66px 36px at 16% 82%,#5a2f2038 0 60%,#fff3 64% 74%,#0000 78%),radial-gradient(ellipse 44px 26px at 84% 80%,#5a2f2038 0 60%,#fff3 64% 74%,#0000 78%),radial-gradient(ellipse at 50% 0,#ffe9d655,#0000 60%),linear-gradient(#c4a28f,#a8836f)}
-canvas{width:100%;height:100%;display:block}
-#fl{position:absolute;inset:0;pointer-events:none}#fl.a{box-shadow:inset 0 0 50px 16px #f59e0bcc}#fl.x{box-shadow:inset 0 0 60px 22px #ef4444dd}
-#tab{position:absolute;top:8px;right:0;writing-mode:vertical-rl;text-orientation:upright;background:#1e293b;color:#64748b;padding:8px 5px;border-radius:8px 0 0 8px;font-weight:800;letter-spacing:2px;font-size:12px}
-#tab.on{background:#b45309;color:#fef3c7;box-shadow:0 0 14px #f59e0b;cursor:pointer}
-#dr{position:absolute;top:8px;right:34px;width:240px;background:#0f172af2;border:1px solid #f59e0b;border-radius:10px;padding:8px;z-index:5}
-.it{display:flex;justify-content:space-between;align-items:center;background:#1e293b;border-radius:6px;padding:5px 8px;margin-top:5px;font-size:12px}
-.it small{display:block;color:#94a3b8;font-size:10px}.it button{background:#0284c7;color:#fff;border:0;border-radius:5px;padding:5px 9px;font-weight:800}.it button:disabled{background:#334155;color:#64748b}
-#chips{position:absolute;left:6px;bottom:8px;display:flex;flex-direction:column;gap:5px}
-.ch{background:#0f172ae0;border:1px solid #38bdf8;border-radius:16px;padding:4px 9px;font-size:12px;font-weight:700;cursor:pointer}.ch i{color:#7dd3fc;font-size:10px}
-#bt{background:#111827;padding:6px;border-top:2px solid #1e293b}
-#r1{display:flex;gap:5px;height:34px;margin-bottom:5px}
-#tr{background:#281317;border:1px solid #ef4444;color:#fecaca;border-radius:7px;font-weight:700;padding:0 10px}
-#am,#nx{flex:1;display:flex;align-items:center;justify-content:center;background:#1e293b;border-radius:7px;font-size:12px;font-weight:700;color:#93c5fd}
-#nx{border:1px solid #38bdf8;color:#e0f2fe}
-#slots{display:flex;gap:5px;height:58px;padding-top:6px}
-.mc{flex:1;position:relative;background:#1e293b;border:1.5px solid #475569;border-radius:7px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;font-weight:800;line-height:1.1;padding:2px;transition:transform .12s;cursor:pointer}
-.mc i{position:absolute;top:1px;left:4px;font-size:9px;color:#94a3b8}
-.mc.on{transform:translateY(-8px);border-color:#10b981;background:#064e3b;box-shadow:0 4px 14px #10b98199}.mc.em{opacity:.35}
-.md{position:absolute;inset:0;background:#05080df2;z-index:9;display:flex;align-items:center;padding:12px}
-.bx{background:#111827;border:1px solid #374151;border-radius:12px;width:100%;max-height:94dvh;overflow:auto;padding:14px 16px;font-size:13px;line-height:1.55}
-.bx h2{margin:0 0 8px;color:#60a5fa;font-size:18px;text-align:center}
-.q{background:#090d14;border-left:3px solid #f59e0b;padding:8px 10px;border-radius:6px;margin-bottom:8px}
-.bx li{margin-bottom:4px}#go{position:sticky;bottom:0;box-shadow:0 -10px 10px #111827}
-.go{width:100%;padding:12px;background:#10b981;color:#052e16;border:0;border-radius:8px;font-size:15px;font-weight:800;margin-top:8px}
-.g{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}.g div{background:#090d14;border-radius:8px;padding:6px;text-align:center}.g small{display:block;color:#9ca3af;font-size:10px}
-.mi{background:#1f2937;border-left:4px solid #ef4444;border-radius:6px;padding:6px 9px;margin-bottom:6px;font-size:12px}.mi.abuse{border-color:#f59e0b}.mi.ext{border-color:#dc2626;background:#2a1519}.mi.missed{border-color:#6b7280}
-.rk input{background:#1e293b;border:1px solid #475569;color:#fff;border-radius:6px;padding:6px;width:55%}.rk button{padding:6px 10px;border-radius:6px;border:0;background:#0284c7;color:#fff;font-weight:700}
-details{background:#1e293b;border-radius:6px;padding:6px 9px;margin-top:6px;font-size:12px}
+:root{
+  color-scheme:dark;
+  --space:#061326;--panel:#0a1b34;--panel2:#102746;
+  --cyan:#38d9ff;--blue:#168bff;--violet:#a855f7;
+  --pink:#fb4fbd;--gold:#ffc857;--text:#eaf7ff;--muted:#8eacc8;
+  --line:rgba(56,217,255,.34);--glow:0 0 18px rgba(32,185,255,.22);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{background:#020713}
+body{margin:0;background:radial-gradient(ellipse at 50% 0%,#123c68 0%,#061326 46%,#020713 100%);color:var(--text);font:14px system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;justify-content:center;height:100dvh;overflow:hidden;user-select:none}
+#app{width:100%;max-width:460px;height:100dvh;background:linear-gradient(180deg,#071a31 0%,#061226 42%,#08172b 100%);display:flex;flex-direction:column;position:relative;isolation:isolate;overflow:hidden;box-shadow:0 0 55px #008cff25,inset 0 0 0 1px #37d9ff22}
+#app:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;opacity:.45;background-image:radial-gradient(1px 1px at 12% 8%,#dff8ff 99%,transparent),radial-gradient(1px 1px at 82% 17%,#67dfff 99%,transparent),radial-gradient(1px 1px at 33% 42%,#fff 99%,transparent),radial-gradient(1px 1px at 91% 69%,#8be9ff 99%,transparent),radial-gradient(1px 1px at 18% 83%,#fff 99%,transparent);background-size:173px 191px}
+#brand{height:48px;min-height:48px;display:flex;align-items:center;gap:9px;padding:5px 10px;background:linear-gradient(100deg,#07172c 0%,#0b2947 48%,#08182d 100%);border-bottom:1px solid #35d7ff55;box-shadow:0 4px 18px #001226aa;position:relative}
+#brand:after{content:"";position:absolute;left:10px;right:10px;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--cyan),#b76cff,transparent);opacity:.8}
+.brand-emblem{width:34px;height:34px;display:grid;place-items:center;flex:none;border:1px solid #55e6ff;border-radius:10px;background:linear-gradient(145deg,#155b91,#102445);box-shadow:0 0 13px #21cfff66,inset 0 0 9px #48dfff35;font-size:21px}
+.brand-copy{display:flex;flex-direction:column;line-height:1.03;min-width:0}
+.brand-copy b{font-size:15px;font-weight:950;letter-spacing:1px;color:#f2fbff;text-shadow:0 0 9px #49cfff88;white-space:nowrap}
+.brand-copy small{font-size:8px;font-weight:850;letter-spacing:1.4px;color:#62dfff;margin-top:4px;white-space:nowrap}
+.brand-live{margin-left:auto;display:flex;align-items:center;gap:5px;color:#8ef6d1;font-size:8px;font-weight:900;letter-spacing:.7px;white-space:nowrap}
+.brand-live i{width:6px;height:6px;border-radius:50%;background:#48f0bc;box-shadow:0 0 8px #48f0bc;animation:pulse 1.6s infinite}
+#hud{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) 28px;gap:4px;align-items:center;padding:6px 8px;background:linear-gradient(180deg,#0b2039,#08172a);border-bottom:1px solid #1b4770;font-weight:800}
+#hud b{min-width:0;text-align:center;padding:6px 2px;border:1px solid #244c70;border-radius:7px;background:linear-gradient(180deg,#102a49,#091b31);color:#e8f8ff;font-size:11px;white-space:nowrap;text-shadow:0 1px 5px #000;box-shadow:inset 0 1px #ffffff0d,0 2px 8px #0003}
+#h1{color:#ff9cbd!important;border-color:#a83c70!important}
+#h2{color:#ffe08b!important;border-color:#92723a!important}
+#h3{color:#7ceaff!important;border-color:#287eaa!important}
+#h4{color:#e3a3ff!important;border-color:#784aa0!important}
+#mu{background:linear-gradient(145deg,#164c78,#10223e);border:1px solid #3caedc;color:#e8faff;border-radius:7px;font-size:16px;padding:4px 1px;cursor:pointer;box-shadow:0 0 10px #13a5da25}
+#wv{text-align:center;font-size:11px;font-weight:900;letter-spacing:.25px;padding:6px 4px;background:linear-gradient(90deg,#09243e,#10466b,#09243e);color:#95edff;border-bottom:1px solid #2d9bc5;text-shadow:0 0 8px #26c9ff66}
+#bf{flex:1;min-height:0;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 16%,#164b72aa 0%,transparent 44%),radial-gradient(ellipse at 8% 78%,#6b2c8560 0%,transparent 38%),radial-gradient(ellipse at 96% 62%,#075c8b66 0%,transparent 42%),repeating-linear-gradient(0deg,transparent 0 27px,#4acfff0c 28px 29px),repeating-linear-gradient(90deg,transparent 0 27px,#4acfff0c 28px 29px),linear-gradient(180deg,#071a32,#07152b 52%,#0a1a32)}
+#bf:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse at 50% 50%,transparent 40%,#0208178c 100%),linear-gradient(115deg,transparent 0 48%,#55dfff0b 49%,transparent 50% 100%);}
+#bf:after{content:"";position:absolute;inset:7px 6px;pointer-events:none;z-index:2;border:1px solid #35cfff20;border-radius:9px;box-shadow:inset 0 0 32px #087cb21b}
+canvas{width:100%;height:100%;display:block;position:relative;z-index:1}
+#fl{position:absolute;inset:0;pointer-events:none;z-index:4}#fl.a{box-shadow:inset 0 0 50px 16px #f59e0bcc}#fl.x{box-shadow:inset 0 0 60px 22px #ef4444dd}
+#tab{position:absolute;top:10px;right:0;z-index:7;writing-mode:vertical-rl;text-orientation:upright;background:linear-gradient(180deg,#143151,#0b1b32);border:1px solid #2d6b91;border-right:0;color:#7e9db7;padding:9px 6px;border-radius:9px 0 0 9px;font-weight:900;letter-spacing:2px;font-size:11px;box-shadow:0 3px 12px #0008}
+#tab.on{background:linear-gradient(180deg,#8b4a12,#5e2f0c);border-color:#ffc857;color:#fff2c4;box-shadow:0 0 16px #ffc85799;cursor:pointer}
+#dr{position:absolute;top:8px;right:34px;width:min(250px,calc(100% - 52px));background:linear-gradient(145deg,#102b49f5,#07172cf7);border:1px solid #eab74c;border-radius:11px;padding:9px;z-index:8;box-shadow:0 0 24px #f4b63d36,0 12px 30px #000a;backdrop-filter:blur(10px)}
+#dr>b{display:block;color:#ffe19a;letter-spacing:.5px;text-shadow:0 0 8px #ffb52e55;padding-bottom:5px;border-bottom:1px solid #a579384d}
+.it{display:flex;justify-content:space-between;align-items:center;gap:8px;background:linear-gradient(90deg,#142f4e,#0d223b);border:1px solid #285273;border-radius:7px;padding:6px 8px;margin-top:6px;font-size:12px}
+.it small{display:block;color:#91b2ce;font-size:10px}.it button{background:linear-gradient(180deg,#21bfe9,#0876bd);color:#04182a;border:1px solid #78e9ff;border-radius:6px;padding:5px 10px;font-weight:950;box-shadow:0 0 10px #14c8ff35}.it button:disabled{background:#243b52;border-color:#3d566d;color:#71889e;box-shadow:none}
+#chips{position:absolute;left:8px;bottom:10px;z-index:7;display:flex;flex-direction:column;gap:6px}
+.ch{background:linear-gradient(105deg,#0d3451ed,#101e3ded);border:1px solid #3bdcff;border-radius:8px;padding:6px 10px;font-size:11px;font-weight:900;cursor:pointer;box-shadow:0 0 12px #20cfff33,inset 0 1px #ffffff12;color:#edfbff}.ch i{color:#80edff;font-size:9px;font-style:normal;margin-left:5px}
+#bt{background:linear-gradient(180deg,#0c2039,#071426);padding:7px 7px 8px;border-top:1px solid #2a8cb7;box-shadow:0 -8px 24px #00101f88;position:relative}
+#bt:before{content:"ARMORY  /  ANTIBIOTIC LOADOUT";display:block;color:#63dfff;font-size:8px;font-weight:950;letter-spacing:1.5px;margin:0 2px 5px;text-shadow:0 0 7px #20cfff66}
+#r1{display:flex;gap:5px;height:35px;margin-bottom:5px}
+#tr{background:linear-gradient(180deg,#56263c,#32162b);border:1px solid #ff6b9a;color:#ffd9e5;border-radius:7px;font-weight:900;padding:0 9px;font-size:11px;box-shadow:inset 0 1px #ffffff18}
+#am,#nx{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#102e4c,#0a1e35);border:1px solid #285779;border-radius:7px;font-size:10px;font-weight:900;color:#a9eaff;white-space:nowrap;box-shadow:inset 0 1px #ffffff0d}
+#nx{border-color:#48dfff;color:#effcff;text-shadow:0 0 8px #19c8ff66}
+#slots{display:flex;gap:5px;height:58px;padding-top:5px}
+.mc{flex:1;min-width:0;position:relative;background:linear-gradient(160deg,#163756,#0b1c34);border:1px solid #3b6989;border-radius:8px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;font-weight:900;line-height:1.1;padding:3px;color:#e4f8ff;text-shadow:0 1px 4px #000;transition:transform .12s,border-color .12s,box-shadow .12s;cursor:pointer;box-shadow:inset 0 1px #ffffff12,0 3px 8px #0004}
+.mc i{position:absolute;top:3px;left:5px;font-size:9px;color:#76dcff;font-style:normal}
+.mc.on{transform:translateY(-6px);border-color:#57f6d1;background:linear-gradient(160deg,#116d73,#0b3549);box-shadow:0 0 15px #2af2d588,inset 0 0 12px #3effd033;color:#fff}.mc.em{opacity:.32;border-style:dashed}
+.md{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 15%,#14466c99,transparent 55%),linear-gradient(145deg,#020817f5,#07182ff7 58%,#100f2af5);z-index:20;display:flex;align-items:center;padding:11px;backdrop-filter:blur(8px)}
+.bx{background:linear-gradient(145deg,#102945f7,#08182efc 65%,#101a36f7);border:1px solid #32cfff88;border-radius:14px;width:100%;max-height:94dvh;overflow:auto;padding:15px 15px 14px;font-size:13px;line-height:1.58;box-shadow:0 0 0 1px #ffffff09,inset 0 1px #ffffff17,0 0 28px #087fc044,0 18px 45px #000b;scrollbar-color:#247da7 #07172a;scrollbar-width:thin}
+.bx h2{margin:0 0 5px;color:#f1fbff;font-size:19px;text-align:center;font-weight:950;letter-spacing:.7px;text-shadow:0 0 12px #39cfff88,0 2px 3px #000}
+.start-subtitle{text-align:center;color:#64ddff;font-size:9px;font-weight:950;letter-spacing:1.8px;margin:0 0 12px;text-shadow:0 0 9px #25bfff88}
+.q{background:linear-gradient(110deg,#0a1d34,#102a46);border:1px solid #2b668b;border-left:3px solid #ffc857;padding:9px 10px;border-radius:8px;margin-bottom:10px;color:#d9edfb;box-shadow:inset 0 1px #ffffff0a}
+.bx ul{padding-left:19px;margin:9px 0 10px}.bx li{margin-bottom:5px;color:#cfe5f5}.bx li::marker{color:#4cdbff}
+#go{position:sticky;bottom:0;box-shadow:0 -8px 12px #09182b}
+.go{width:100%;padding:12px;background:linear-gradient(100deg,#19a9e5,#32e0dc);color:#03192a;border:1px solid #92f6ff;border-radius:9px;font-size:14px;font-weight:950;letter-spacing:.4px;margin-top:9px;box-shadow:0 0 17px #18c6f34a,inset 0 1px #ffffff8a;text-shadow:0 1px #ffffff66}
+.go:active,.it button:active,#tr:active{transform:translateY(1px);filter:brightness(1.12)}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:9px 0}.g div{background:linear-gradient(145deg,#143452,#0a1e35);border:1px solid #2e6284;border-radius:8px;padding:7px 5px;text-align:center;box-shadow:inset 0 1px #ffffff0b}.g b{color:#effaff}.g small{display:block;color:#83b1d0;font-size:10px;margin-bottom:2px}
+.mi{background:linear-gradient(100deg,#142b45,#0d1e34);border:1px solid #31516c;border-left:4px solid #ff647d;border-radius:7px;padding:7px 9px;margin-bottom:7px;font-size:12px;color:#d8eaf7}.mi.abuse{border-left-color:#ffc857}.mi.ext{border-left-color:#ff375d;background:linear-gradient(100deg,#3b1c32,#1b1932)}.mi.missed{border-left-color:#8795a6}
+.rk input{background:#08192d;border:1px solid #36749a;color:#fff;border-radius:7px;padding:8px;width:55%;outline:none}.rk input:focus{border-color:#55e5ff;box-shadow:0 0 0 2px #28cfff22}.rk button{padding:8px 11px;border-radius:7px;border:1px solid #64dfff;background:linear-gradient(180deg,#1bb9e5,#0877be);color:#04182a;font-weight:900}
+#top{color:#b9d9ed}details{background:linear-gradient(100deg,#112c48,#0a1c32);border:1px solid #2b5373;border-radius:7px;padding:7px 9px;margin-top:7px;font-size:12px}details summary{color:#72e5ff;font-weight:850;cursor:pointer}
+a{color:#7be7ff!important}
+button{font-family:inherit;touch-action:manipulation}button:focus-visible,[data-i]:focus-visible,[data-k]:focus-visible{outline:2px solid #7cf3ff;outline-offset:2px}
+@keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 8px #48f0bc}50%{opacity:.45;box-shadow:0 0 2px #48f0bc}}
+@media(max-width:380px){.brand-copy b{font-size:13px}.brand-copy small{font-size:7px;letter-spacing:1px}.brand-live{font-size:7px}#hud{gap:3px;padding:5px 6px}#hud b{font-size:10px;padding:6px 1px}#tr{padding:0 6px;font-size:10px}#am,#nx{font-size:9px}.bx{padding:12px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style></head><body><div id="app">
+<header id="brand"><span class="brand-emblem">🛡️</span><span class="brand-copy"><b>微生物前線保衛戰</b><small>MICROBIO FRONTIER DEFENDER</small></span><span class="brand-live"><i></i> DEFENSE ONLINE</span></header>
 <div id="hud"><b id="h1"></b><b id="h2"></b><b id="h3"></b><b id="h4"></b><button id="mu">🔊</button></div>
 <div id="wv"></div>
 <div id="bf"><canvas id="cv" width="360" height="560"></canvas><div id="fl"></div><div id="tab">補給室</div><div id="dr" hidden></div><div id="chips"></div></div>
 <div id="bt"><div id="r1"><button id="tr">🗑️ 丟棄 (Q)</button><div id="am"></div><div id="nx"></div></div><div id="slots"></div></div>
 
-<div class="md" id="start"><div class="bx"><h2>🛡️ 抗生素基地保衛戰</h2>
+<div class="md" id="start"><div class="bx"><h2>🛡️ 微生物前線保衛戰</h2><div class="start-subtitle">MICROBIO FRONTIER DEFENDER · THE LAST LINE OF DEFENSE</div>
 <div class="q">「立正！前線的戰士們，今天又是為了自由與民主，出外清剿這群該死病原蟲的大好日子！<br>戰場上你們將會面對無窮無盡、越發狡猾的變種壞蟲子。記住，超級地球配給的彈藥資源極度珍貴，你手只有三個彈夾——請展現你們身為精英戰士的智慧，精準扣下扳機！ 這場無盡防禦戰或許沒有終點，敵軍的爬行速度只會越來越快，感染局勢只會越來越失控。<br>幸運的是，科學部會隨著戰況升級，逐步授權你們動用更具毀滅性的『後線王牌武器』。但給我聽清楚了，嚴禁濫用！ 你絕對不會想在『超級抗藥性巨獸』兵臨城下時，發現自己的槍膛裡一發王牌彈藥都不剩！<br>每次精準殲滅都能為你累積無上的功勳值，善用它們向補給室申請強大的戰術支援吧。現在，為了自由、為了民主、為了基地的存亡——把這群蟲子通通轟成渣渣，光榮返航吧！」</div>
 <ul><li><b>操作</b>：點下方藥物上膛（鍵盤 1~4），再點戰場上的異獸。藥不對會退回；不要的藥點 🗑️（Q）丟棄。</li>
 <li><b>輸送帶</b>：每波配給的藥物只比敵人多一點，右上顯示剩餘彈藥與 NEXT。丟錯或濫用，後面的怪可能就沒藥醫。</li>
@@ -206,15 +242,25 @@ $("tr").onclick=trash;
 addEventListener("keydown",e=>{const k=e.key.toLowerCase();if("1234".includes(k)&&k)selSlot(+k-1);else if(k=="q")trash();else if(KEYS[k])use(KEYS[k])});
 
 // ====== 繪圖 ======
-const COL=t=>t.i=="🦠"?["#10b981","#d97706","#ef4444","#b91c1c"][t.p-1]:{"🍄":"#9333ea","🧬":"#db2777","🪱":"#0f766e"}[t.i];
-function beast(e){const c=COL(e.t),w=tm*5+e.ph;cx.save();cx.translate(e.x,e.y);cx.strokeStyle=c;cx.lineWidth=3;
-for(let i=0;i<3;i++)for(const s of[-1,1]){const y=-12+i*14,q=Math.sin(w+i*1.3)*5;cx.beginPath();cx.moveTo(s*22,y);cx.lineTo(s*40,y+q+6);cx.stroke()}
-cx.fillStyle=c;cx.beginPath();cx.ellipse(0,0,30,24,0,0,7);cx.fill();cx.fillStyle="#0005";cx.beginPath();cx.ellipse(0,-2,19,13,0,0,7);cx.fill();
-for(const x of[-8,8]){cx.fillStyle="#fff";cx.beginPath();cx.arc(x,15,4,0,7);cx.fill();cx.fillStyle="#000";cx.beginPath();cx.arc(x,16,2,0,7);cx.fill()}
-cx.font="bold 11px sans-serif";cx.textAlign="center";const lb=e.t.i+" "+e.t.n,tw=cx.measureText(lb).width+8;
-cx.fillStyle="#000b";cx.fillRect(-tw/2,29,tw,16);cx.fillStyle="#fff";cx.fillText(lb,0,41);
-if(astT>0){cx.shadowColor="#000";cx.shadowBlur=4;cx.fillStyle="#fde047";cx.fillText("💊 "+e.t.o.slice(0,2).join(" / "),0,58);cx.shadowBlur=0}cx.restore()}
-function draw(dt){cx.clearRect(0,0,W,H);cx.fillStyle="#dc2626";cx.fillRect(0,H-6,W,6);en.forEach(beast);
+const COL=t=>t.i=="🦠"?["#34d5ff","#ffb84d","#f05acb","#ff5277"][t.p-1]:{"🍄":"#b56cff","🧬":"#f05acb","🪱":"#50e0b8"}[t.i];
+function beast(e){
+const c=COL(e.t),w=tm*5+e.ph;cx.save();cx.translate(e.x,e.y);
+// Neon organism silhouette: glow, membrane rim, flagella and bright core.
+cx.strokeStyle=c;cx.lineWidth=2.5;cx.lineCap="round";cx.shadowColor=c;cx.shadowBlur=12;
+for(let i=0;i<3;i++)for(const side of[-1,1]){const y=-12+i*14,q=Math.sin(w+i*1.3)*5;cx.beginPath();cx.moveTo(side*22,y);cx.quadraticCurveTo(side*31,y-5+q,side*40,y+q+6);cx.stroke();cx.beginPath();cx.arc(side*40,y+q+6,1.8,0,Math.PI*2);cx.fillStyle=c;cx.fill()}
+const body=cx.createRadialGradient(-10,-11,2,0,0,35);body.addColorStop(0,"#ffffff");body.addColorStop(.13,c);body.addColorStop(.7,c);body.addColorStop(1,"#071326");
+cx.fillStyle=body;cx.beginPath();cx.ellipse(0,0,30,24,0,0,Math.PI*2);cx.fill();
+cx.shadowBlur=4;cx.strokeStyle="#c8f7ff";cx.lineWidth=1.2;cx.stroke();
+cx.shadowBlur=0;cx.strokeStyle="#ffffff66";cx.lineWidth=1;cx.beginPath();cx.ellipse(-2,-2,21,15,-.15,Math.PI*1.05,Math.PI*1.85);cx.stroke();
+// Tiny membrane particles
+for(let i=0;i<5;i++){const a=w+i*Math.PI*2/5,px=Math.cos(a)*25,py=Math.sin(a)*19;cx.fillStyle="#dffaffcc";cx.beginPath();cx.arc(px,py,1.5,0,Math.PI*2);cx.fill()}
+// Eyes
+for(const x of[-8,8]){cx.fillStyle="#071326";cx.beginPath();cx.arc(x,12,5,0,Math.PI*2);cx.fill();cx.fillStyle="#f4fdff";cx.beginPath();cx.arc(x,11,3.3,0,Math.PI*2);cx.fill();cx.fillStyle="#071326";cx.beginPath();cx.arc(x+1,12,1.7,0,Math.PI*2);cx.fill()}
+cx.font="bold 11px sans-serif";cx.textAlign="center";const lb=e.t.i+" "+e.t.n,tw=cx.measureText(lb).width+12;
+cx.fillStyle="#04182eeF";cx.fillRect(-tw/2,29,tw,16);cx.strokeStyle="#42dcff99";cx.lineWidth=.7;cx.strokeRect(-tw/2,29,tw,16);cx.fillStyle="#f2fbff";cx.fillText(lb,0,41);
+if(astT>0){cx.shadowColor="#ffd76a";cx.shadowBlur=6;cx.fillStyle="#ffe58a";cx.fillText("💊 "+e.t.o.slice(0,2).join(" / "),0,58);cx.shadowBlur=0}
+cx.restore()}
+function draw(dt){cx.clearRect(0,0,W,H);cx.save();cx.shadowColor="#ff4d88";cx.shadowBlur=12;cx.fillStyle="#ff4d88";cx.fillRect(0,H-6,W,3);cx.restore();en.forEach(beast);
 cx.font="bold 14px sans-serif";cx.textAlign="center";cx.shadowColor="#000";cx.shadowBlur=5;for(const f of fx){f.a-=dt;f.y-=28*dt;cx.globalAlpha=Math.min(1,f.a);cx.fillStyle=f.c;cx.fillText(f.s,f.x,f.y)}cx.globalAlpha=1;cx.shadowBlur=0;fx=fx.filter(f=>f.a>0)}
 function ui(){$("h1").textContent="❤️ "+hp;$("h2").textContent="🏆 "+score;$("h3").textContent="🎖️ "+merit;$("h4").textContent="🔥 "+combo;
 $("wv").textContent=`Phase ${phase} · Wave ${wave}｜本波剩餘敵軍 ${pend.length+en.length}（內:${en.length} 外:${pend.length}）`;
