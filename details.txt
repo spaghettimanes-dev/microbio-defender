@@ -1,0 +1,261 @@
+
+P1：社區與基礎病原體（Community & Wild-Type）
+
+
+1. MSSA（甲氧西林敏感金黃色葡萄球菌）
+
+• 首選與核心治療藥物（依嚴重度與部位）：
+	• 嚴重感染／菌血症／心內膜炎：靜脈注射 Oxacillin 或 Cefazolin（殺菌速度與臨床預後均優於 Vancomycin）。
+	• 輕中度皮膚軟組織感染（SSTI）：口服 Cephalexin、Cefadroxil；若需覆蓋厭氧菌或青黴素過敏，可依藥敏選用 Clindamycin、Doxycycline、Minocycline 或 TMP/SMX。
+• 體外敏感（S）但臨床不恰當使用的藥物（重要藥敏陷阱）：
+	• Vancomycin / Teicoplanin / Daptomycin / Linezolid：在 MSSA 菌血症中，Glycopeptides 殺菌力較慢，死亡率顯著高於 Cefazolin/Oxacillin，屬於典型「殺雞用牛刀且療效較差」的陷阱。
+	• Fluoroquinolones（Levofloxacin / Moxifloxacin）：單藥治療 MSSA 易在治療期間快速誘導出抗藥性突變株。
+	• 廣效 β-lactam（Pip/Tazo、Meropenem、Cefepime、Ceftriaxone）：抗菌譜過廣，易破壞腸道菌叢並誘導 C. difficile 或抗藥菌產生。
+
+2. Wild-type Klebsiella pneumoniae（野生型克雷伯氏肺炎菌）
+
+• 首選與核心治療藥物（依嚴重度與部位）：
+	• 一般中重度感染（肺炎、腹腔內感染、菌血症）：Cefazolin（若 MIC 符合）、Cefuroxime、Amp/Sulb、Amox/Clav 或 Ciprofloxacin。
+	• 單純泌尿道感染（UTI）：口服 Cephalexin、Cefuroxime、TMP/SMX 或 Ciprofloxacin。
+• 體外敏感（S）但臨床不恰當使用的藥物（重要藥敏陷阱）：
+	• Aminoglycosides（Gentamicin / Amikacin）：體外極常顯示敏感，但肺部與腹腔穿透力差，且具高腎毒性與耳毒性，臨床上通常僅保留用於單純泌尿道感染（UTI）單一療法，不作為肺炎或菌血症首選。
+	• 第 3/4 代頭孢菌素與 Carbapenem（Ceftriaxone、Cefepime、Ertapenem、Meropenem）：野生型菌株無須動用高階藥物，過度使用是誘導 ESBL 產生的主因。
+	• 新型抗 CRE 王牌（Zavicefta、Zerbaxa、Cefiderocol、Colistin）：極度濫用，會耗盡醫院後線防禦儲備。
+
+3. Wild-type Escherichia coli（野生型大腸桿菌）
+
+• 首選與核心治療藥物（依嚴重度與部位）：
+	• 非複雜性泌尿道感染（uUTI）：口服 Cephalexin、Cefuroxime、Amox/Clav、TMP/SMX（若當地抗藥率 <20%）或 Ciprofloxacin。
+	• 腎盂腎炎／菌血症／腹腔感染：靜脈注射 Cefazolin、Amp/Sulb、Amox/Clav 或 Ciprofloxacin。
+• 體外敏感（S）但臨床不恰當使用的藥物（重要藥敏陷阱）：
+	• Ampicillin / Amoxicillin：雖然野生型定義上可涵蓋，但臨床上 E. coli 產生 TEM-1 β-內醯胺酶的比例極高，經驗性治療極易失敗，必須確認藥敏報告為 S 才能降階使用。
+	• Gentamicin / Amikacin：同樣因系統性毒性高，非 UTI 部位不建議單獨使用。
+	• Tigecycline：在血液中濃度極低（分佈體積大），且在尿液中原型排泄率低，嚴禁單獨用於治療 E. coli 菌血症或泌尿道感染。
+
+4. Wild-type Enterococcus（野生型腸球菌，以 E. faecalis 為主）
+
+• 首選與核心治療藥物（依嚴重度與部位）：
+	• 一般感染（UTI、腹腔感染）：Ampicillin、Amoxicillin 或 Penicillin G；青黴素過敏者可選 Vancomycin 或 Teicoplanin；單純下泌尿道感染可考慮 Doxycycline、Levofloxacin。
+	• 腸球菌心內膜炎（Endocarditis）：需採用協同殺菌療法（Ampicillin + Ceftriaxone 雙 β-lactam 療法，或 Ampicillin + Gentamicin）。
+• 體外敏感（S）但臨床不恰當使用的藥物（重要藥敏陷阱）：
+	• 所有頭孢菌素類（Cephalosporins）與 TMP/SMX（重要天然與體內陷阱！）：腸球菌對頭孢菌素具有天然內在抗藥性（Intrinsic resistance）；而 TMP/SMX 在體外培養基常顯示敏感（S），但腸球菌在體內可直接攝取外源性葉酸（Exogenous folate）繞過藥物抑制，體內治療完全無效（臨床絕對陷阱）！
+	• Linezolid / Daptomycin：應保留給 VRE，不應用於對 Ampicillin 敏感的野生型菌株。
+
+5. Streptococcus pneumoniae（肺炎鏈球菌）
+
+• 首選與核心治療藥物（依嚴重度與部位）：
+	• 社區型肺炎（CAP）／非腦膜炎感染：Penicillin G、Amoxicillin、Ampicillin、Cefuroxime 或 Ceftriaxone / Cefotaxime；輕症過敏者可用 Clindamycin。
+	• 細菌性腦膜炎（Meningitis）：必須使用高劑量 Ceftriaxone 或 Cefotaxime（常合併 Vancomycin 直到確認 Penicillin MIC），以確保足夠的血腦屏障（BBB）穿透濃度。
+• 體外敏感（S）但臨床不恰當使用的藥物（重要藥敏陷阱）：
+	• 口服第一代頭孢菌素（Cephalexin）與部分第二代（Cefmetazole / Flomoxef）用於腦膜炎：完全無法穿透血腦屏障（BBB），絕對不可用於 CNS 感染。
+	• 呼吸系奎諾酮（Levofloxacin / Moxifloxacin）與 Vancomycin：在對 Penicillin/Ceftriaxone 敏感的菌株上屬於過度用藥，易誘導抗藥性與菌叢失調。
+
+P2：院內抗藥菌與非典型病原（MDRO & Atypical）
+
+
+6. 社區型 MRSA（CA-MRSA）
+
+• 首選與核心治療藥物（依嚴重度與部位）：
+	• 輕中度皮膚軟組織膿瘍（SSTI）：切開引流（I&D）搭配口服 TMP/SMX、Doxycycline、Minocycline 或 Clindamycin（需確認 D-test 陰性，排除誘導性抗藥）。
+	• 門診肺炎或嚴重系統性感染：需升級至靜脈注射 Vancomycin、Teicoplanin 或 Linezolid（肺炎首選之一）。
+• 體外敏感（S）但臨床不恰當使用的藥物（重要藥敏陷阱）：
+	• Daptomycin 用於肺炎（經典致命陷阱！）：Daptomycin 體外對 MRSA 幾乎 100% 敏感，但進入肺泡後會被肺泡表面張力素（Pulmonary surfactant）結合並去活化，治療 MRSA 肺炎完全無效！
+	• Tigecycline 用於菌血症：血中濃度過低，不可用於 MRSA 血流感染。
+
+7. Wild-type Pseudomonas aeruginosa（野生型綠膿桿菌）
+
+• 首選與核心治療藥物（依嚴重度與部位）：
+	• 一般院內感染（肺炎、菌血症、腹腔感染）：Ceftazidime、Cefepime、Pip/Tazo、Brosym (Cefoperazone/Sulbactam) 或 Ciprofloxacin / Levofloxacin（唯一可口服抗綠膿的藥物）。
+	• 單純泌尿道感染（UTI）：除上述藥物外，可考慮短期使用 Gentamicin 或 Amikacin。
+• 體外敏感（S）但臨床不恰當使用的藥物（重要藥敏陷阱）：
+	• Ertapenem（重要結構陷阱！）：雖然同屬 Carbapenem，但 Ertapenem 完全沒有抗綠膿桿菌活性（Group 1 Carbapenem），常被誤用。
+	• Ceftriaxone / Cefotaxime / Tigecycline：對綠膿桿菌天然無效。
+	• Meropenem / Imipenem：對野生型綠膿桿菌屬於過度廣效濫用，應先使用 Cefepime 或 Pip/Tazo。
+
+8. ESBL E. coli / K. pneumoniae（產超廣譜 β-內醯胺酶腸桿菌）
+
+• 首選與核心治療藥物（依嚴重度與部位）：
+	• 中重度感染／菌血症／敗血性休克：Meropenem、Imipenem 或 Ertapenem（無綠膿桿菌風險時首選，每日一劑方便門診靜脈注射）。
+	• 非嚴重感染／單純泌尿道感染（UTI）：若藥敏顯示敏感，可降階使用 TMP/SMX、Cefmetazole / Flomoxef（頭黴素類 Cephamycins，對 UTI 或輕中度感染有效，但嚴重菌血症證據較弱）或 Amikacin。
+• 體外敏感（S）但臨床不恰當使用的藥物（重要藥敏陷阱）：
+	• Pip/Tazo 與 Cefepime 用於嚴重菌血症（MERINO 試驗重要陷阱！）：即使體外藥敏報告顯示為敏感（S），在 ESBL 菌血症或高菌量感染中，Pip/Tazo 易受「接種物效應（Inoculum effect）」影響導致臨床治療失敗率與死亡率高於 Meropenem。
+	• Zavicefta / Zerbaxa / Cefiderocol：屬於抗 CRE 武器，拿來打 ESBL 屬於嚴重抗生素濫用。
+
+9. VRE（抗萬古黴素腸球菌，以 E. faecium 為主）
+
+• 首選與核心治療藥物（依嚴重度與部位）：
+	• 菌血症／心內膜炎：高劑量 Daptomycin（通常需 8–12 mg/kg，常合併 Ampicillin 或 Ceftaroline 產生協同作用）。
+	• 肺炎／中樞神經系統感染／軟組織感染：Linezolid（組織與 CNS 穿透力極佳）。
+• 體外敏感（S）但臨床不恰當使用的藥物（重要藥敏陷阱）：
+	• Tigecycline：雖然體外常顯示敏感，但因血中濃度極低且抑菌機轉，用於 VRE 菌血症失敗率高。
+	• Daptomycin 用於 VRE 肺炎：同樣受肺泡表面張力素去活化，不可用於肺部感染。
+
+10. Mycoplasma pneumoniae（肺炎黴漿菌）
+
+• 首選與核心治療藥物（依嚴重度與部位）：
+	• 成人社區型非典型肺炎：首選四環黴素類 Doxycycline、Minocycline，或呼吸系奎諾酮 Levofloxacin、Moxifloxacin（台灣與東亞地區黴漿菌對巨環類 Macrolide 抗藥性極高）。
+	• 兒童與孕婦：首選巨環類 Azithromycin、Clarithromycin（避免四環黴素與奎諾酮的骨骼牙齒副作用）。
+• 體外敏感（S）但臨床不恰當使用的藥物（重要藥敏陷阱）：
+	• 所有 β-lactam 類（Penicillins、Cephalosporins、Carbapenems）與 Vancomycin：黴漿菌沒有細胞壁（Lack of cell wall），任何作用於細胞壁合成的抗生素 100% 無效！
+	• Tigecycline：非典型肺炎殺雞用牛刀，且肺組織濃度不如 Doxycycline 理想。
+
+P3：黴菌與病毒感染（Fungi & Viruses）
+
+
+11. Candida albicans（白色念珠菌）
+
+• 首選與核心治療藥物（依嚴重度與部位）：
+	• 非嗜中性球低下之念珠菌血症（Candidemia）：最新 IDSA 指引建議初始首選棘白菌素類 Caspofungin、Micafungin 或 Anidulafungin，待病況穩定且確認敏感後降階為口服 Fluconazole。
+	• 黏膜感染（鵝口瘡、食道念珠菌病）與單純泌尿道感染：首選 Fluconazole。
+• 體外敏感（S）但臨床不恰當使用的藥物（重要藥敏陷阱）：
+	• Echinocandins（Caspofungin / Micafungin / Anidulafungin）用於念珠菌泌尿道感染（UTI）與眼內炎／CNS 感染（重要 PK 陷阱！）：棘白菌素類分子量極大，幾乎不經腎臟原型排泄至尿液（尿中濃度極低），也無法穿透血腦屏障與玻璃體，治療念珠菌膀胱炎/腎盂腎炎會失敗（此時必須用 Fluconazole）。
+	• Voriconazole / Isavuconazole / Amphotericin B：抗黴菌譜過廣或腎毒性高，用於敏感性白色念珠菌屬於過度治療。
+
+12. Candida krusei（克魯斯念珠菌）
+
+• 首選與核心治療藥物（依嚴重度與部位）：
+	• 侵襲性念珠菌血症：首選 Caspofungin、Micafungin 或 Anidulafungin。
+	• 降階口服治療或 CNS/眼部感染：可選用廣效三唑類 Voriconazole、Isavuconazole 或 Amphotericin B。
+• 體外敏感（S）但臨床不恰當使用的藥物（重要藥敏陷阱）：
+	• Fluconazole（絕對天然抗藥！）：C. krusei 對 Fluconazole 具有先天內在抗藥性（Intrinsic resistance），無論體外報告為何皆不可使用。
+
+13. Aspergillus fumigatus（薰煙麴菌）
+
+• 首選與核心治療藥物（依嚴重度與部位）：
+	• 侵襲性肺部麴菌病（IPA）與中樞神經系統麴菌病：絕對首選 Voriconazole 或 Isavuconazole（耐受性較佳、藥物交互作用較少）。
+	• 對三唑類抗藥或無法耐受者：選用脂質體 Liposomal Amphotericin B。
+• 體外敏感（S）但臨床不恰當使用的藥物（重要藥敏陷阱）：
+	• Fluconazole / Itraconazole（一線單用）：Fluconazole 對麴菌完全無效。
+	• Echinocandins（Caspofungin 等）單一療法：對麴菌僅具抑菌（Fungistatic）而非殺菌效果，不建議作為侵襲性麴菌病的一線單獨治療（僅作救援或合併療法）。
+
+14. Trichophyton rubrum（紅色毛癬菌／皮癬菌）
+
+• 首選與核心治療藥物（依嚴重度與部位）：
+	• 甲癬（灰指甲）與廣泛性體癬：首選口服 Terbinafine（角質層親和力最高、治癒率最佳）或 Itraconazole；替代藥物為 Fluconazole 或 Griseofulvin（主要用於兒童頭癬）。
+• 體外敏感（S）但臨床不恰當使用的藥物（重要藥敏陷阱）：
+	• Nystatin（制黴菌素）：Nystatin 僅對念珠菌（Candida）有效，對皮癬菌（Dermatophytes）完全無效，常在局部藥膏選用時被誤用。
+
+15. HSV / VZV（單純疱疹病毒 / 水痘帶狀疱疹病毒）
+
+• 首選與核心治療藥物（依嚴重度與部位）：
+	• 一般帶狀疱疹（皮蛇）或生殖器疱疹：口服 Valacyclovir 或 Famciclovir（生體可用率遠高於口服 Acyclovir，服藥頻次少）。
+	• HSV 腦炎（Encephalitis）或播散性水痘：必須使用高劑量靜脈注射 Acyclovir。
+• 體外敏感（S）但臨床不恰當使用的藥物（重要藥敏陷阱）：
+	• Ganciclovir / Valganciclovir / Foscarnet：雖然體外可抑制 HSV/VZV，但骨髓抑制與腎毒性極強，臨床上僅保留給 CMV 或對 Acyclovir 產生抗藥性的免疫低下病患。
+
+16. CMV（巨細胞病毒）
+
+• 首選與核心治療藥物（依嚴重度與部位）：
+	• 活動性 CMV 感染（視網膜炎、肺炎、腸胃炎）：靜脈注射 Ganciclovir 或口服前驅藥 Valganciclovir。
+	• 抗藥性 CMV（UL97/UL54 突變）：Foscarnet 或新型藥物 Maribavir。
+	• 造血幹細胞移植後預防（Prophylaxis）：Letermovir。
+• 體外敏感（S）但臨床不恰當使用的藥物（重要藥敏陷阱）：
+	• Letermovir 用於「治療」活動性 CMV 感染：Letermovir 抗藥性基因屏障（Genetic barrier）較低，僅核准用於高風險族群的「預防（Prophylaxis）」，不可單獨用於治療已發作的 CMV 疾病。
+	• Acyclovir / Valacyclovir：CMV 缺乏病毒胸苷激酶（Thymidine kinase），Acyclovir 無法被磷酸化活化，治療無效。
+
+17. Influenza（A/B 型流行性感冒病毒）
+
+• 首選與核心治療藥物（依嚴重度與部位）：
+	• 門診輕症（發病 48 小時內）：口服 Oseltamivir（5天療程）、單次口服 Baloxavir（不建議單用於嚴重免疫低下者，易誘導 PA/I38T 突變）或吸入型 Zanamivir。
+	• 住院重症或無法口服腸胃吸收不良者：靜脈注射 Peramivir 或口服/鼻胃管給予 Oseltamivir。
+• 體外敏感（S）但臨床不恰當使用的藥物（重要藥敏陷阱）：
+	• Zanamivir 用於氣喘或 COPD 病患：Zanamivir 為乾粉吸入劑，可能誘發嚴重甚至致命的支氣管痙攣（Bronchospasm），氣道疾病患者禁用。
+
+P4：超級抗藥菌與機會性寄生蟲（CRE, MDR-GNB & Parasites）
+
+
+18. MBL E. coli（產金屬 β-內醯胺酶超級大腸桿菌，如 NDM）
+
+• 首選與核心治療藥物（依嚴重度與部位）：
+	• 嚴重感染／菌血症：Cefiderocol（鐵載體頭孢菌素，對各類碳青黴烯酶皆穩定）或 Aztreonam/Avibactam（或臨床上以 Zavicefta + Aztreonam 合併治療：Aztreonam 不被 MBL 水解，Avibactam 負責保護 Aztreonam 不被共存的 ESBL/AmpC 破壞）。
+	• 替代或局部感染：Tigecycline（非菌血症/UTI）或 Colistin。
+• 體外敏感（S）但臨床不恰當使用的藥物（重要藥敏陷阱）：
+	• 單用 Zavicefta (Ceftazidime/Avibactam) 或 Imipenem/Relebactam：Avibactam 與 Relebactam 屬於絲胺酸 β-內醯胺酶抑制劑，對金屬 β-內醯胺酶（MBL，如 NDM、VIM、IMP）完全無效！
+
+19. KPC K. pneumoniae（產 KPC 酵素抗碳青黴烯類克雷伯氏菌）
+
+• 首選與核心治療藥物（依嚴重度與部位）：
+	• 嚴重感染／菌血症：首選新型 β-lactam/β-lactamase inhibitor：Zavicefta (Ceftazidime/Avibactam) 或 Imipenem/Relebactam（療效遠優於傳統多黏菌素，且無嚴重腎毒性）。
+	• 後線替代：Colistin 或 Tigecycline（不單用於菌血症）。
+• 體外敏感（S）但臨床不恰當使用的藥物（重要藥敏陷阱）：
+	• Cefiderocol / Aztreonam-Avibactam：雖然有效，但應優先保留給連 Zavicefta 都無法處理的 MBL（如 NDM）菌株，避免過早消耗最後防線。
+
+20. OXA-48 E. coli（產 OXA-48 酵素超級大腸桿菌）
+
+• 首選與核心治療藥物（依嚴重度與部位）：
+	• 嚴重感染／菌血症：首選 Zavicefta (Ceftazidime/Avibactam)（Avibactam 是少數能有效抑制 OXA-48 類酵素的抑制劑）。
+	• 後線替代：Colistin 或 Tigecycline（非菌血症/UTI）。
+• 體外敏感（S）但臨床不恰當使用的藥物（重要藥敏陷阱）：
+	• Imipenem/Relebactam 與 Zerbaxa (Ceftolozane/Tazobactam)：Relebactam 與 Tazobactam 無法有效抑制 OXA-48 酵素，治療會失敗！
+
+21. AmpC Citrobacter freundii（產 AmpC 酵素弗氏檸檬酸桿菌）
+
+• 首選與核心治療藥物（依嚴重度與部位）：
+	• 中重度感染／菌血症：首選 Cefepime（對 AmpC 酵素穩定且不易誘導其過度表現）或 Carbapenems（Ertapenem / Meropenem / Imipenem）。
+	• 穩定後口服降階或單純 UTI：Ciprofloxacin、Levofloxacin 或 TMP/SMX。
+• 體外敏感（S）但臨床不恰當使用的藥物（重要藥敏陷阱）：
+	• 第 3 代頭孢菌素（Ceftriaxone / Ceftazidime）與 Pip/Tazo（經典臨床陷阱！）：C. freundii 屬於「MYSPACE / HECK-Yes」高風險誘導 AmpC 菌群。即使初始藥敏報告顯示 Ceftriaxone 為敏感（S），在治療過程中極易篩選出去抑制突變株（Derepressed mutants）導致 AmpC 大量表現，造成治療中途突然失敗！
+
+22. CRAB（抗碳青黴烯類鮑氏不動桿菌）
+
+• 首選與核心治療藥物（依嚴重度與部位）：
+	• 中重度感染（院內肺炎 VAP、菌血症）：最新指引建議採用高劑量 Ampicillin/Sulbactam（Sulbactam 本身具直接殺死不動桿菌的 PBP 結合活性）或 Brosym (Cefoperazone/Sulbactam) 作為骨幹，常合併 Minocycline、Tigecycline（高劑量）或 Colistin。
+• 體外敏感（S）但臨床不恰當使用的藥物（重要藥敏陷阱）：
+	• Cefiderocol 單一療法（CREDIBLE-CR 試驗重要警訊！）：雖然體外 MIC 極低，但在大型臨床試驗中，Cefiderocol 單獨治療 CRAB 的全因死亡率高於最佳現有療法，目前指引建議不應作為 CRAB 單一治療首選（僅作為難治型合併療法之一）。
+	• Colistin 單一療法用於肺炎：靜脈注射 Colistin 肺部穿透力極差且腎毒性高，治療 CRAB 肺炎失敗率高。
+
+23. Stenotrophomonas maltophilia（嗜麥芽窄食單胞菌）
+
+• 首選與核心治療藥物（依嚴重度與部位）：
+	• 中重度感染：核心首選為高劑量 TMP/SMX，或四環黴素類 Minocycline（最穩定有效）、Doxycycline、Tigecycline（重度感染常採兩藥併用，如 TMP/SMX + Minocycline）。
+• 體外敏感（S）但臨床不恰當使用的藥物（重要藥敏陷阱）：
+	• 所有 Carbapenems（Meropenem / Imipenem / Ertapenem）：S. maltophilia 天然攜帶 L1 金屬 β-內醯胺酶，對所有 Carbapenem 100% 天然抗藥（常在使用 Meropenem 治療後篩選出來）。
+	• Ceftazidime 單一療法：體外藥敏測試誤差大且臨床失敗率高，最新 IDSA 指引已不再建議單獨使用 Ceftazidime 治療。
+
+24. Serratia marcescens（黏質沙雷氏菌）
+
+• 首選與核心治療藥物（依嚴重度與部位）：
+	• 中重度感染：Cefepime、Carbapenems（Ertapenem / Meropenem / Imipenem）、Ciprofloxacin / Levofloxacin 或 TMP/SMX（低度 AmpC 誘導風險，若確認敏感亦可用 Ceftriaxone）。
+• 體外敏感（S）但臨床不恰當使用的藥物（重要藥敏陷阱）：
+	• Colistin / Polymyxin B 與 Nitrofurantoin：Serratia 對多黏菌素（Colistin）具有天然內在抗藥性（Intrinsic resistance），遇到超級抗藥性 Serratia 時絕不能開立 Colistin！
+
+25. Elizabethkingia meningoseptica（腦膜敗血伊莉莎白菌）
+
+• 首選與核心治療藥物（依嚴重度與部位）：
+	• 菌血症／院內肺炎／新生兒腦膜炎：雖然是革蘭氏陰性桿菌，但其抗菌譜極為特殊（類似革蘭氏陽性菌），首選 Minocycline、Doxycycline、Levofloxacin、Moxifloxacin 或 TMP/SMX（部分菌株對 Vancomycin/Rifampin 具協同作用）。
+• 體外敏感（S）但臨床不恰當使用的藥物（重要藥敏陷阱）：
+	• 幾乎所有 β-lactam 類（含 Carbapenems）與 Aminoglycosides / Colistin：天然攜帶多種 β-內醯胺酶，對頭孢菌素、Carbapenem 與多黏菌素皆天然抗藥。
+
+26. Listeria monocytogenes（單核球增多性李斯特菌）
+
+• 首選與核心治療藥物（依嚴重度與部位）：
+	• 李斯特菌腦膜炎／菌血症（孕婦、新生兒、老人、免疫低下者）：絕對首選高劑量靜脈注射 Ampicillin 或 Penicillin G（嚴重個案常合併 Gentamicin 協同殺菌）；青黴素嚴重過敏者首選 TMP/SMX。
+• 體外敏感（S）但臨床不恰當使用的藥物（重要藥敏陷阱）：
+	• 所有頭孢菌素類（包含 Ceftriaxone、Cefepime、Ceftaroline）——國考與臨床最經典陷阱！：經驗性治療細菌性腦膜炎常使用 Ceftriaxone，但 Listeria 對所有頭孢菌素 100% 天然抗藥（PBP3 親和力極低），因此老人或免疫低下者的腦膜炎經驗性處方必須額外加上 Ampicillin！
+
+27. Pneumocystis jirovecii（肺囊蟲 / PJP）
+
+• 首選與核心治療藥物（依嚴重度與部位）：
+	• 中重度肺囊蟲肺炎（PJP）：絕對首選高劑量 TMP/SMX（若動脈血氧 PaO2 < 70 mmHg，必須合併全身性類固醇 Prednisolone 減輕肺部發炎惡化）。
+• 體外敏感（S）但臨床不恰當使用的藥物（重要藥敏陷阱）：
+	• 一般抗黴菌藥物（Fluconazole、Voriconazole、Amphotericin B）：PJP 雖然分類上屬於真菌，但其細胞膜不含麥角固醇（Ergosterol），因此所有 Azole 類與 Amphotericin B 完全無效！
+	• Echinocandins（Caspofungin / Micafungin / Anidulafungin）：僅對 PJP 的囊體期（Cyst form）有部分抑制作用，對滋養體期（Trophozoite）無效，不可單獨用於治療重症 PJP。
+
+28. Entamoeba histolytica（溶組織內阿米巴原蟲）
+
+• 首選與核心治療藥物（依嚴重度與部位）：
+	• 阿米巴痢疾或阿米巴肝膿瘍：組織殺阿米巴藥首選 Metronidazole（或 Tinidazole）。
+• 體外敏感（S）但臨床不恰當使用的藥物（重要藥敏陷阱）：
+	• 僅單用 Metronidazole 而不接續腸腔內殺囊體藥物（Luminal agent，如 Paromomycin）：Metronidazole 在腸道前端吸收太快，無法完全清除大腸腔內的阿米巴囊體（Cysts），單用會導致復發與持續傳染，療程結束後必須接續使用 Paromomycin 根除囊體。
+
+29. DTR-Pseudomonas aeruginosa（難治型抗藥綠膿桿菌）
+
+• 定義背景：指對所有傳統一線抗綠膿桿菌藥物（Pip/Tazo、Ceftazidime、Cefepime、Aztreonam、Meropenem、Imipenem、Ciprofloxacin、Levofloxacin）皆呈現抗藥或非敏感的超級綠膿桿菌。
+• 首選與核心治療藥物（依嚴重度與部位）：
+	• 嚴重感染（肺炎 VAP、菌血症、腹腔感染）：絕對首選新型 β-lactam/β-lactamase inhibitor：Zerbaxa（Ceftolozane/Tazobactam）、Zavicefta（Ceftazidime/Avibactam） 或 Imipenem/Relebactam（相較於傳統多黏菌素，臨床治癒率顯著較高且無嚴重腎毒性）。
+	• 單純泌尿道感染（uUTI）：若體外敏感，可考慮單次或短期使用 Amikacin 或 Tobramycin（腎臟局部濃縮濃度極高），或上述新型藥物。
+	• 對上述新型藥物皆抗藥之極端情況：Cefiderocol（鐵載體頭孢菌素，通常作為最後防線或合併治療）。
+• 體外敏感（S）但臨床不恰當使用的藥物（重要藥敏陷阱）：
+	• 靜脈注射 Colistin / Polymyxin B 單一療法（重要臨床與指引陷阱！）：即使體外藥敏報告顯示 Colistin 敏感，最新 IDSA 指引已明確反對使用 Colistin 單獨治療 DTR-P. aeruginosa（尤其是肺部感染），因其肺組織穿透力極差、治療窗極窄，臨床死亡率與急性腎損傷（AKI）風險遠高於 Zerbaxa 或 Zavicefta。
+	• Aminoglycosides（Gentamicin / Amikacin）單一療法用於肺炎或菌血症：即使體外顯示 S，胺基醣苷類在酸性膿液與肺泡上皮襯液（ELF）中活性大幅下降，絕不可單獨用於治療綠膿桿菌肺炎或血流感染（僅限單純 UTI 單用）。
+	• Tigecycline / Eravacycline / Ertapenem：綠膿桿菌對四環黴素類與 Ertapenem 具有天然內在抗藥性（100% 無效）。
