@@ -61,73 +61,13 @@ details{background:#1e293b;border-radius:6px;padding:6px 9px;margin-top:6px;font
 
 <script type="module">
 // ====== 【Firebase 設定：貼上你自己的 config（務必包含 databaseURL）】 ======
-const CFG = {
-  apiKey: "AIzaSyBQguwkihSXORMoQTC44eKfv6PH24dYp7o",
-  authDomain: "://firebaseapp.com",
-  databaseURL: "https://firebasedatabase.app",
-  projectId: "draw-card-eb5af",
-  storageBucket: "draw-card-eb5af.firebasestorage.app",
-  messagingSenderId: "600822105719",
-  appId: "1:600822105719:web:28b85efa9593e647a6e872"
-};
-
-
-
-  
-// ====== 【內建免檔案 科幻戰場 BGM 合成器】 ======
-let bgmCtx = null, bgmTimer = null, isMuted = false, step = 0;
-
-function toggleBGM(forceMute = null) {
-  isMuted = forceMute !== null ? forceMute : !isMuted;
-  const muBtn = document.getElementById("mu");
-  if (muBtn) muBtn.innerText = isMuted ? "🔇" : "🔊";
-}
-
-function startBGM() {
-  if (!bgmCtx) bgmCtx = new (window.AudioContext || window.webkitAudioContext)();
-  if (bgmCtx.state === "suspended") bgmCtx.resume();
-  stopBGM();
-  
-  // 緊張科幻低音旋律 (Hz 頻率表：A小調戰鬥節奏)
-  const bassNotes = [110, 110, 130.8, 110, 146.8, 130.8, 98, 98]; 
-  bgmTimer = setInterval(() => {
-    if (isMuted || !bgmCtx) return;
-    const now = bgmCtx.currentTime;
-    const osc = bgmCtx.createOscillator();
-    const gain = bgmCtx.createGain();
-    
-    osc.type = "sawtooth"; // 鋸齒波，有復古科幻遊戲感
-    osc.frequency.setValueAtTime(bassNotes[step % bassNotes.length], now);
-    
-    // 低通濾波器讓聲音變渾厚不刺耳
-    const filter = bgmCtx.createBiquadFilter();
-    filter.type = "lowpass";
-    filter.frequency.setValueAtTime(380, now);
-
-    gain.gain.setValueAtTime(0.08, now); // 背景音量適中，不蓋過音效
-    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
-
-    osc.connect(filter);
-    filter.connect(gain);
-    gain.connect(bgmCtx.destination);
-    
-    osc.start(now);
-    osc.stop(now + 0.23);
-    step++;
-  }, 240); // 每 0.24 秒一拍（約 125 BPM 緊湊節奏）
-}
-
-function stopBGM() {
-  if (bgmTimer) { clearInterval(bgmTimer); bgmTimer = null; }
-}
-
-  
+const CFG={apiKey:"YOUR_API_KEY",authDomain:"YOUR_PROJECT.firebaseapp.com",databaseURL:"https://YOUR_PROJECT-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"YOUR_PROJECT",appId:"YOUR_APP_ID"};
 let db=null,FB={};
-(async()=>{if(CFG.apiKey.startsWith("YOUR"))return;try{
+const dbReady=(async()=>{if(CFG.apiKey.startsWith("YOUR"))return;try{
 const a=await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"),d=await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js");
 db=d.getDatabase(a.initializeApp(CFG));FB=d}catch(e){console.warn("Firebase 未啟用，改用本機排行榜",e)}})();
-const saveRank=async r=>{if(db)await FB.push(FB.ref(db,"md_rank"),r);else{const l=JSON.parse(localStorage.md||"[]");l.push(r);localStorage.md=JSON.stringify(l)}};
-const topRank=async()=>{if(db){const s=await FB.get(FB.query(FB.ref(db,"md_rank"),FB.orderByChild("score"),FB.limitToLast(5)));const l=[];s.forEach(c=>{l.push(c.val())});return l.reverse()}return JSON.parse(localStorage.md||"[]").sort((a,b)=>b.score-a.score).slice(0,5)};
+const saveRank=async r=>{await dbReady;if(db)await FB.push(FB.ref(db,"md_rank"),r);else{const l=JSON.parse(localStorage.md||"[]");l.push(r);localStorage.md=JSON.stringify(l)}};
+const topRank=async()=>{await dbReady;if(db){const s=await FB.get(FB.query(FB.ref(db,"md_rank"),FB.orderByChild("score"),FB.limitToLast(10)));const l=[];s.forEach(c=>{l.push(c.val())});return l.reverse()}return JSON.parse(localStorage.md||"[]").sort((a,b)=>b.score-a.score).slice(0,10)};
 
 // ====== 題庫（格式：P(階段,圖示,名稱,首選,濫用,極度濫用,備註)）依需求照樣新增 ======
 const C1="Cefazolin,Cephalexin,Cefuroxime",CARB="Ertapenem,Meropenem,Imipenem",AG="Gentamicin,Amikacin",FQ="Levofloxacin,Moxifloxacin",TET="Doxycycline,Minocycline",EC="Caspofungin,Micafungin,Anidulafungin";
@@ -176,7 +116,7 @@ const pick=a=>a[Math.random()*a.length|0],shuf=a=>a.sort(()=>Math.random()-.5);
 let hp,score,merit,combo,phase,wave,slots,belt,hand,sel,en,pend,spT,shopT,shopOpen,slowT,astT,hpCost,sk,run,leak,stats,log,tm=0,last=0,fx=[],sig="",csig="";
 function rs(){H=Math.round(W*$("bf").clientHeight/$("bf").clientWidth);cv.height=H}
 addEventListener("resize",rs);rs();
-function newGame(){hp=3;score=merit=combo=0;phase=wave=1;slots=3;sel=-1;hpCost=300;sk={swap:0,slow:0,ast:0,clear:0};stats={opt:0,abu:0,ext:0,wr:0,leak:0,mc:0};log=[];slowT=astT=0;fx=[];run=true;bgm.currentTime=0;bgm.play().catch(()=>{});en=[];hand=Array(slots).fill(null);$("start").hidden=$("over").hidden=true;startWave();pop(180,H/2-60,"Phase 1："+PN[0],"#fbbf24");last=performance.now();requestAnimationFrame(loop)}
+function newGame(){hp=3;score=merit=combo=0;phase=wave=1;slots=3;sel=-1;hpCost=300;sk={swap:0,slow:0,ast:0,clear:0};stats={opt:0,abu:0,ext:0,wr:0,leak:0,mc:0};log=[];slowT=astT=0;fx=[];run=true;startBGM();en=[];hand=Array(slots).fill(null);$("start").hidden=$("over").hidden=true;startWave();pop(180,H/2-60,"Phase 1："+PN[0],"#fbbf24");last=performance.now();requestAnimationFrame(loop)}
 function startWave(){leak=false;shopOpen=false;shopT=0;$("dr").hidden=true;
 const n=Math.min(12,wave+phase+1),pool=PATH.filter(t=>t.p<=phase),cur=pool.filter(t=>t.p==phase),h=hand.filter(Boolean);pend=[];belt=[];
 en.forEach(e=>{const i=h.indexOf(e.d);i>=0?h.splice(i,1):belt.push(e.d)});
@@ -214,15 +154,30 @@ function note(t,d,type){const k=type+t.n+d;if(!log.some(l=>l.k==k))log.push({k,t
 function pop(x,y,s,c){fx.push({x,y,s,c,a:1.6})}
 
 // ====== 音樂與音效 ======
-const bgm=new Audio("tense_BGM.mp3");bgm.loop=true;bgm.volume=.45;let muted=false,ac=null;
+let muted=false,ac=null,bgmG=null,bgmLP=null,bgmN=[],bgmTm=null,bT=0,bS=0;
 try{muted=localStorage.mdMute=="1"}catch(e){}
-function applyMute(){bgm.muted=muted;$("mu").textContent=muted?"🔇":"🔊"}
+function applyMute(){if(bgmG)bgmG.gain.value=muted?0:.5;$("mu").textContent=muted?"🔇":"🔊"}
 $("mu").onclick=()=>{muted=!muted;try{localStorage.mdMute=muted?"1":"0"}catch(e){}applyMute()};applyMute();
-document.addEventListener("visibilitychange",()=>{if(document.hidden)bgm.pause();else if(run)bgm.play().catch(()=>{})});
+document.addEventListener("visibilitychange",()=>{if(ac)document.hidden?ac.suspend():ac.resume()});
 const SFX={kill:["sine",660,990,.12,.25],abuse:["square",330,220,.3,.12],ext:["sawtooth",220,110,.5,.2],hit:["sawtooth",140,45,.4,.35]};
 function sfx(k){if(muted)return;try{ac=ac||new AudioContext();ac.resume();const [w,f0,f1,d,v]=SFX[k],t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();
 o.type=w;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d+.05);
 o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.1)}catch(e){}}
+// 程式合成 BGM：低頻不安的持續音＋不規則的鋸齒波低音＋偶爾出現的高音小二度；Phase 越高節奏越快、音色越亮（無心跳聲）
+function startBGM(){stopBGM();ac=ac||new AudioContext();ac.resume();const a=ac;
+bgmG=a.createGain();bgmG.gain.value=muted?0:.5;bgmG.connect(a.destination);
+bgmLP=a.createBiquadFilter();bgmLP.type="lowpass";bgmLP.frequency.value=260;bgmLP.connect(bgmG);
+const lfo=a.createOscillator(),lg=a.createGain();lfo.frequency.value=.12;lg.gain.value=110;lfo.connect(lg);lg.connect(bgmLP.frequency);lfo.start();bgmN=[lfo];
+for(const f of[55,55.6,82.4]){const o=a.createOscillator(),g=a.createGain();o.type="sawtooth";o.frequency.value=f;g.gain.value=.07;o.connect(g);g.connect(bgmLP);o.start();bgmN.push(o)}
+bT=a.currentTime+.1;bS=0;bgmTm=setInterval(sched,100)}
+function stopBGM(){clearInterval(bgmTm);bgmN.forEach(o=>{try{o.stop()}catch(e){}});bgmN=[];if(bgmG){bgmG.disconnect();bgmG=null}}
+const BASS=[41.2,41.2,43.7,41.2,49,43.7,36.7,36.7],RH=[1,0,1,1,0,1,1,0,1,0,0,1,1,0,1,1];
+function sched(){if(!bgmG)return;const a=ac,st=60/(86+phase*10)/2;bgmLP.frequency.setTargetAtTime(240+phase*80,a.currentTime,1.5);
+while(bT<a.currentTime+.35){const n=BASS[bS%8];
+if(RH[bS%16]){const o=a.createOscillator(),f=a.createBiquadFilter(),g=a.createGain();o.type="sawtooth";o.frequency.value=n*4;f.type="lowpass";f.frequency.value=380+phase*140;
+g.gain.setValueAtTime(.2,bT);g.gain.exponentialRampToValueAtTime(.001,bT+st*.9);o.connect(f);f.connect(g);g.connect(bgmG);o.start(bT);o.stop(bT+st)}
+if(bS%32==12||bS%32==27){const o=a.createOscillator(),g=a.createGain();o.type="sine";o.frequency.setValueAtTime(bS%32==12?880:932.3,bT);g.gain.setValueAtTime(.05,bT);g.gain.exponentialRampToValueAtTime(.001,bT+1.4);o.connect(g);g.connect(bgmG);o.start(bT);o.stop(bT+1.5)}
+bT+=st;bS++}}
 // ====== 補給室與技能 ======
 const cost=i=>typeof i[2]=="function"?i[2]():i[2];
 function renderShop(){$("dr").innerHTML="<b>🏥 戰術補給室</b>"+ITEMS.filter(i=>!(i[0]=="slot"&&slots>3)).map(i=>`<div class="it"><span>${i[1]}<small>${i[3]}</small></span><button data-k="${i[0]}" data-c="${cost(i)}">${cost(i)}</button></div>`).join("")}
@@ -266,13 +221,14 @@ const esc=x=>x.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 PATH.forEach((t,i)=>{if(sec[i])t.det=sec[i].map(l=>`<p style="margin:3px 0${/首選與核心|體外敏感/.test(l)?";font-weight:700;color:#fbbf24":""}">${esc(l)}</p>`).join("")})}).catch(()=>{});
 // ====== 結算 ======
 const TT={wrong:["❌ 武器無效",""],abuse:["⚠️ 濫用","abuse"],ext:["🚨 極度濫用","ext"],missed:["💥 漏網之魚","missed"]};
-async function end(){run=false;bgm.pause();const n=stats.opt+stats.abu+stats.ext;
+async function end(){run=false;stopBGM();const n=stats.opt+stats.abu+stats.ext;
 $("res").innerHTML=[["總積分",score],["堅守",`Phase${phase}-Wave${wave}`],["最高連擊",stats.mc],["首選率",n?Math.round(stats.opt/n*100)+"%":"-"],["濫用/極度",stats.abu+"/"+stats.ext],["選錯/漏怪",stats.wr+"/"+stats.leak]].map(a=>`<div><small>${a[0]}</small><b>${a[1]}</b></div>`).join("");
 const grp=new Map();for(const l of log){if(!grp.has(l.t.n))grp.set(l.t.n,[]);grp.get(l.t.n).push(l)}
 $("lg").innerHTML=log.length?[...grp.values()].map(ls=>{const t=ls[0].t,c=ls.some(l=>l.type=="ext")?"ext":ls.some(l=>l.type=="wrong")?"":ls.some(l=>l.type=="abuse")?"abuse":"missed";
 return `<div class="mi ${c}"><b>${t.i} ${t.n}</b>${ls.map(l=>`<div>${TT[l.type][0]}${l.d?"："+l.d:""}</div>`).join("")}✅ 首選：${t.o.slice(0,7).join("、")}${t.g?"<br>💡 "+t.g:""}${t.det?`<details><summary>📖 完整詳解（點開閱讀）</summary>${t.det}</details>`:""}</div>`}).join(""):"🎉 零失誤、零濫用，完美的抗生素管理！";
 $("start").hidden=true;$("over").hidden=false;showTop()}
-async function showTop(){try{$("top").innerHTML="🏆 英雄榜 Top 5<br>"+((await topRank()).map((r,i)=>`${i+1}. ${r.name} — ${r.score}（${r.stage}）`).join("<br>")||"尚無紀錄")}catch(e){$("top").textContent="排行榜讀取失敗（請檢查 Firebase 設定與規則）"}}
+const escH=x=>String(x).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+async function showTop(){try{const l=await topRank();$("top").innerHTML=(db?"🌐 全球英雄榜 Top 10":"💾 本機榜（尚未連上 Firebase，只有你自己看得到）")+"<br>"+(l.map((r,i)=>`${i+1}. ${escH(r.name)} — ${Number(r.score)||0}（${escH(r.stage)}）`).join("<br>")||"尚無紀錄")}catch(e){$("top").textContent="排行榜讀取失敗（請檢查 databaseURL 與 Firebase 規則）"}}
 $("sv").onclick=async()=>{const name=($("nm").value.trim()||"無名戰士").slice(0,12);$("sv").disabled=true;
 try{await saveRank({name,score,stage:`Phase${phase}-Wave${wave}`,t:Date.now()});await showTop()}catch(e){$("top").textContent="登錄失敗（請檢查 Firebase 規則）"}}
 $("go").onclick=$("again").onclick=()=>{$("sv").disabled=false;newGame()};
