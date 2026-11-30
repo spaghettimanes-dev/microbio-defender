@@ -61,7 +61,17 @@ details{background:#1e293b;border-radius:6px;padding:6px 9px;margin-top:6px;font
 
 <script type="module">
 // ====== 【Firebase 設定：貼上你自己的 config（務必包含 databaseURL）】 ======
-const CFG={apiKey:"YOUR_API_KEY",authDomain:"YOUR_PROJECT.firebaseapp.com",databaseURL:"https://YOUR_PROJECT-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"YOUR_PROJECT",appId:"YOUR_APP_ID"};
+const CFG = {
+  apiKey: "AIzaSyBQgwwkihSXORMoQTC44eKfv6PH24dYp7o",
+  authDomain: "://firebaseapp.com",
+  databaseURL: "https://firebasedatabase.app",
+  projectId: "draw-card-eb5af",
+  storageBucket: "draw-card-eb5af.firebasestorage.app",
+  messagingSenderId: "600822105719",
+  appId: "1:600822105719:web:28b85efa9593e647a6e872"
+};
+
+  
 let db=null,FB={};
 const dbReady=(async()=>{if(CFG.apiKey.startsWith("YOUR"))return;try{
 const a=await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"),d=await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js");
