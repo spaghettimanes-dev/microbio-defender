@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-TW"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>抗生素基地保衛戰 Microbio Defender</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
+body{margin:0;background:#05080d;color:#e6edf3;font:14px system-ui,sans-serif;display:flex;justify-content:center;height:100dvh;overflow:hidden;user-select:none}
+#app{width:100%;max-width:460px;height:100dvh;background:#0d121a;display:flex;flex-direction:column;position:relative}
+#hud{display:flex;justify-content:space-between;padding:6px 10px;background:#111827;font-weight:700}
+#mu{background:none;border:0;color:inherit;font-size:17px;padding:0 2px;cursor:pointer}
+#wv{text-align:center;font-size:12px;font-weight:700;padding:3px;background:#064e3b;color:#6ee7b7}
+#bf{flex:1;position:relative;overflow:hidden;background:radial-gradient(ellipse 38px 22px at 20% 14%,#5a2f2038 0 60%,#fff3 64% 74%,#0000 78%),radial-gradient(ellipse 58px 32px at 76% 33%,#5a2f2038 0 60%,#fff3 64% 74%,#0000 78%),radial-gradient(ellipse 30px 18px at 42% 58%,#5a2f2038 0 60%,#fff3 64% 74%,#0000 78%),radial-gradient(ellipse 66px 36px at 16% 82%,#5a2f2038 0 60%,#fff3 64% 74%,#0000 78%),radial-gradient(ellipse 44px 26px at 84% 80%,#5a2f2038 0 60%,#fff3 64% 74%,#0000 78%),radial-gradient(ellipse at 50% 0,#ffe9d655,#0000 60%),linear-gradient(#c4a28f,#a8836f)}
+canvas{width:100%;height:100%;display:block}
+#fl{position:absolute;inset:0;pointer-events:none}#fl.a{box-shadow:inset 0 0 50px 16px #f59e0bcc}#fl.x{box-shadow:inset 0 0 60px 22px #ef4444dd}
+#tab{position:absolute;top:8px;right:0;writing-mode:vertical-rl;text-orientation:upright;background:#1e293b;color:#64748b;padding:8px 5px;border-radius:8px 0 0 8px;font-weight:800;letter-spacing:2px;font-size:12px}
+#tab.on{background:#b45309;color:#fef3c7;box-shadow:0 0 14px #f59e0b;cursor:pointer}
+#dr{position:absolute;top:8px;right:34px;width:240px;background:#0f172af2;border:1px solid #f59e0b;border-radius:10px;padding:8px;z-index:5}
+.it{display:flex;justify-content:space-between;align-items:center;background:#1e293b;border-radius:6px;padding:5px 8px;margin-top:5px;font-size:12px}
+.it small{display:block;color:#94a3b8;font-size:10px}.it button{background:#0284c7;color:#fff;border:0;border-radius:5px;padding:5px 9px;font-weight:800}.it button:disabled{background:#334155;color:#64748b}
+#chips{position:absolute;left:6px;bottom:8px;display:flex;flex-direction:column;gap:5px}
+.ch{background:#0f172ae0;border:1px solid #38bdf8;border-radius:16px;padding:4px 9px;font-size:12px;font-weight:700;cursor:pointer}.ch i{color:#7dd3fc;font-size:10px}
+#bt{background:#111827;padding:6px;border-top:2px solid #1e293b}
+#r1{display:flex;gap:5px;height:34px;margin-bottom:5px}
+#tr{background:#281317;border:1px solid #ef4444;color:#fecaca;border-radius:7px;font-weight:700;padding:0 10px}
+#am,#nx{flex:1;display:flex;align-items:center;justify-content:center;background:#1e293b;border-radius:7px;font-size:12px;font-weight:700;color:#93c5fd}
+#nx{border:1px solid #38bdf8;color:#e0f2fe}
+#slots{display:flex;gap:5px;height:58px;padding-top:6px}
+.mc{flex:1;position:relative;background:#1e293b;border:1.5px solid #475569;border-radius:7px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;font-weight:800;line-height:1.1;padding:2px;transition:transform .12s;cursor:pointer}
+.mc i{position:absolute;top:1px;left:4px;font-size:9px;color:#94a3b8}
+.mc.on{transform:translateY(-8px);border-color:#10b981;background:#064e3b;box-shadow:0 4px 14px #10b98199}.mc.em{opacity:.35}
+.md{position:absolute;inset:0;background:#05080df2;z-index:9;display:flex;align-items:center;padding:12px}
+.bx{background:#111827;border:1px solid #374151;border-radius:12px;width:100%;max-height:94dvh;overflow:auto;padding:14px 16px;font-size:13px;line-height:1.55}
+.bx h2{margin:0 0 8px;color:#60a5fa;font-size:18px;text-align:center}
+.q{background:#090d14;border-left:3px solid #f59e0b;padding:8px 10px;border-radius:6px;margin-bottom:8px}
+.bx li{margin-bottom:4px}#go{position:sticky;bottom:0;box-shadow:0 -10px 10px #111827}
+.go{width:100%;padding:12px;background:#10b981;color:#052e16;border:0;border-radius:8px;font-size:15px;font-weight:800;margin-top:8px}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}.g div{background:#090d14;border-radius:8px;padding:6px;text-align:center}.g small{display:block;color:#9ca3af;font-size:10px}
+.mi{background:#1f2937;border-left:4px solid #ef4444;border-radius:6px;padding:6px 9px;margin-bottom:6px;font-size:12px}.mi.abuse{border-color:#f59e0b}.mi.ext{border-color:#dc2626;background:#2a1519}.mi.missed{border-color:#6b7280}
+.rk input{background:#1e293b;border:1px solid #475569;color:#fff;border-radius:6px;padding:6px;width:55%}.rk button{padding:6px 10px;border-radius:6px;border:0;background:#0284c7;color:#fff;font-weight:700}
+details{background:#1e293b;border-radius:6px;padding:6px 9px;margin-top:6px;font-size:12px}
+</style></head><body><div id="app">
+<div id="hud"><b id="h1"></b><b id="h2"></b><b id="h3"></b><b id="h4"></b><button id="mu">🔊</button></div>
+<div id="wv"></div>
+<div id="bf"><canvas id="cv" width="360" height="560"></canvas><div id="fl"></div><div id="tab">補給室</div><div id="dr" hidden></div><div id="chips"></div></div>
+<div id="bt"><div id="r1"><button id="tr">🗑️ 丟棄 (Q)</button><div id="am"></div><div id="nx"></div></div><div id="slots"></div></div>
+
+<div class="md" id="start"><div class="bx"><h2>🛡️ 抗生素基地保衛戰</h2>
+<div class="q">「立正！前線的戰士們，今天又是為了自由與民主，出外清剿這群該死病原蟲的大好日子！<br>戰場上你們將會面對無窮無盡、越發狡猾的變種壞蟲子。記住，超級地球配給的彈藥資源極度珍貴，你手只有三個彈夾——請展現你們身為精英戰士的智慧，精準扣下扳機！ 這場無盡防禦戰或許沒有終點，敵軍的爬行速度只會越來越快，感染局勢只會越來越失控。<br>幸運的是，科學部會隨著戰況升級，逐步授權你們動用更具毀滅性的『後線王牌武器』。但給我聽清楚了，嚴禁濫用！ 你絕對不會想在『超級抗藥性巨獸』兵臨城下時，發現自己的槍膛裡一發王牌彈藥都不剩！<br>每次精準殲滅都能為你累積無上的功勳值，善用它們向補給室申請強大的戰術支援吧。現在，為了自由、為了民主、為了基地的存亡——把這群蟲子通通轟成渣渣，光榮返航吧！」</div>
+<ul><li><b>操作</b>：點下方藥物上膛（鍵盤 1~4），再點戰場上的異獸。藥不對會退回；不要的藥點 🗑️（Q）丟棄。</li>
+<li><b>輸送帶</b>：每波配給的藥物只比敵人多一點，右上顯示剩餘彈藥與 NEXT。丟錯或濫用，後面的怪可能就沒藥醫。</li>
+<li><b>判定</b>：首選＝滿分＋Combo；濫用＝50% 分數、Combo 不斷；極度濫用＝20%；無效＝Combo 歸零。</li>
+<li><b>生命</b>：基地 3 ❤️，異獸觸底扣 1，歸零戰敗。</li>
+<li><b>戰功</b>：首選擊殺 +30（5 連擊以上 +40），零漏怪波次 +50；濫用不給戰功。每波最後一隻出場後，🏥補給室開放 20 秒（戰場不暫停；沒清掉的怪會繼續往下爬，下一波照樣到來）。技能鍵：A 調藥／S 免疫強化／D 藥敏報告／F 外科清瘡。</li></ul>
+<details><summary>📖 縮寫詳解（選讀）</summary>Pip/Tazo＝Piperacillin/Tazobactam；Amp/Sulb＝Ampicillin/Sulbactam；Amox/Clav＝Amoxicillin/Clavulanate；TMP/SMX＝Trimethoprim/Sulfamethoxazole（Baktar）；Brosym＝Cefoperazone/Sulbactam；Zavicefta＝Ceftazidime/Avibactam；Zerbaxa＝Ceftolozane/Tazobactam。</details>
+<button class="go" id="go">🚀 接受任務，開始保衛戰</button></div></div>
+
+<div class="md" id="over" hidden><div class="bx"><h2 style="color:#f87171">💥 防線失守！作戰功勳表</h2><div class="g" id="res"></div>
+<div style="margin:8px 0;font-size:13px">💬 <a href="https://forms.gle/9n5FdWyNju7aKsoYA" target="_blank" rel="noopener" style="color:#7dd3fc">歡迎提供任何意見給破劍藥師喔</a></div>
+<div class="rk"><input id="nm" maxlength="12" placeholder="戰士代號"> <button id="sv">登錄積分</button><div id="top" style="margin-top:6px;font-size:12px"></div></div>
+<h3 style="color:#fbbf24;font-size:14px">📋 失誤與臨床解析</h3><div id="lg"></div><div style="display:flex;gap:8px"><button class="go" id="again">🔄 重新部署</button><button class="go" id="home" style="background:#334155;color:#f8fafc">🏠 返回首頁</button></div></div></div></div>
+
+<script type="module">
+// ====== 【Firebase 設定：貼上你自己的 config（務必包含 databaseURL）】 ======
+const CFG={apiKey:"YOUR_API_KEY",authDomain:"YOUR_PROJECT.firebaseapp.com",databaseURL:"https://YOUR_PROJECT-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"YOUR_PROJECT",appId:"YOUR_APP_ID"};
+let db=null,FB={};
+(async()=>{if(CFG.apiKey.startsWith("YOUR"))return;try{
+const a=await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"),d=await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js");
+db=d.getDatabase(a.initializeApp(CFG));FB=d}catch(e){console.warn("Firebase 未啟用，改用本機排行榜",e)}})();
+const saveRank=async r=>{if(db)await FB.push(FB.ref(db,"md_rank"),r);else{const l=JSON.parse(localStorage.md||"[]");l.push(r);localStorage.md=JSON.stringify(l)}};
+const topRank=async()=>{if(db){const s=await FB.get(FB.query(FB.ref(db,"md_rank"),FB.orderByChild("score"),FB.limitToLast(5)));const l=[];s.forEach(c=>{l.push(c.val())});return l.reverse()}return JSON.parse(localStorage.md||"[]").sort((a,b)=>b.score-a.score).slice(0,5)};
+
+// ====== 題庫（格式：P(階段,圖示,名稱,首選,濫用,極度濫用,備註)）依需求照樣新增 ======
+const C1="Cefazolin,Cephalexin,Cefuroxime",CARB="Ertapenem,Meropenem,Imipenem",AG="Gentamicin,Amikacin",FQ="Levofloxacin,Moxifloxacin",TET="Doxycycline,Minocycline",EC="Caspofungin,Micafungin,Anidulafungin";
+const BL=`Ceftriaxone,Cefotaxime,Levofloxacin,${CARB},Ceftazidime,Cefepime,Ceftaroline,Pip/Tazo,Brosym,${AG}`;
+const CRE="Zavicefta,Zerbaxa,Imipenem/Relebactam,Aztreonam/Avibactam,Colistin,Tigecycline,Cefiderocol";
+const N4="Cefiderocol,Zavicefta,Aztreonam/Avibactam,Imipenem/Relebactam";
+const sp=s=>s?s.split(","):[];
+const P=(p,i,n,o,a="",x="",g="")=>({p,i,n,o:sp(o),a:sp(a),x:sp(x),g});
+const PATH=[
+P(1,"🦠","MSSA",`Oxacillin,Cefazolin,Cephalexin,Cefadroxil,Clindamycin,${TET},TMP/SMX`,`Vancomycin,Teicoplanin,Daptomycin,${CARB},Pip/Tazo,Amp/Sulb,Amox/Clav,Ceftriaxone,Cefepime,Ceftaroline,${FQ},Linezolid,Tigecycline`,"Imipenem/Relebactam"),
+P(1,"🦠","野生型 K. pneumoniae",`Cefazolin,Cephalexin,Cefadroxil,Cefuroxime,Amox/Clav,Amp/Sulb,TMP/SMX,Ciprofloxacin`,BL+",Moxifloxacin",CRE),
+P(1,"🦠","野生型 E. coli",`Cefazolin,Cephalexin,Cefadroxil,Cefuroxime,Amoxicillin,Ampicillin,Amox/Clav,Amp/Sulb,TMP/SMX,Ciprofloxacin`,BL,CRE),
+P(1,"🦠","野生型 Enterococcus",`Ampicillin,Amoxicillin,Penicillin G,Doxycycline`,"Vancomycin,Teicoplanin,Pip/Tazo,Amox/Clav,Amp/Sulb,Linezolid,Daptomycin,Imipenem","Tigecycline,Imipenem/Relebactam","腸球菌對所有頭孢菌素天然抗藥。"),
+P(1,"🦠","S. pneumoniae",`Penicillin G,Amoxicillin,Ampicillin,Cefazolin,Cephalexin,Cefadroxil,Cefuroxime,Clindamycin,Ceftriaxone,Cefotaxime,Amox/Clav,Amp/Sulb`,`Cefepime,${FQ},Pip/Tazo,Vancomycin,Linezolid,Ceftaroline,${CARB}`,"Imipenem/Relebactam"),
+P(2,"🦠","社區型 MRSA",`TMP/SMX,${TET},Clindamycin,${FQ}`,"Vancomycin,Teicoplanin,Daptomycin,Linezolid,Ceftaroline,Tigecycline"),
+P(2,"🦠","野生型 P. aeruginosa","Ceftazidime,Ciprofloxacin,Levofloxacin,Cefepime,Pip/Tazo,Brosym",`Meropenem,Imipenem,${AG}`,"Zavicefta,Zerbaxa,Aztreonam/Avibactam,Imipenem/Relebactam,Colistin,Cefiderocol","Ceftriaxone 與 Ertapenem 對綠膿桿菌無效。"),
+P(2,"🦠","ESBL E. coli / KP",`Cefmetazole,Flomoxef,Cefepime,Pip/Tazo,Brosym,${CARB},${AG},TMP/SMX`,CRE),
+P(2,"🦠","VRE","Daptomycin,Linezolid","","","Vancomycin/Teicoplanin 與 β-lactam 皆無效。"),
+P(2,"🦠","M. pneumoniae",`${TET},Azithromycin,Clarithromycin,${FQ}`,"Tigecycline","","黴漿菌無細胞壁，所有 β-lactam 無效。"),
+P(3,"🍄","Candida albicans",`Fluconazole,${EC}`,"Voriconazole,Isavuconazole,Amphotericin B"),
+P(3,"🍄","Candida krusei",EC,"Voriconazole,Isavuconazole,Amphotericin B","","C. krusei 對 Fluconazole 天然抗藥。"),
+P(3,"🍄","Aspergillus fumigatus","Voriconazole,Isavuconazole,Amphotericin B"),
+P(3,"🍄","Trichophyton rubrum","Terbinafine,Itraconazole,Fluconazole,Griseofulvin"),
+P(3,"🧬","HSV / VZV","Acyclovir,Valacyclovir,Famciclovir","Ganciclovir,Valganciclovir,Foscarnet"),
+P(3,"🧬","CMV","Ganciclovir,Valganciclovir,Foscarnet,Maribavir,Letermovir","","","Acyclovir 對 CMV 無效；Letermovir 僅作預防。"),
+P(3,"🧬","Influenza","Oseltamivir,Zanamivir,Peramivir,Baloxavir"),
+P(4,"🦠","MBL E. coli","Cefiderocol,Aztreonam/Avibactam,Tigecycline,Colistin","","","MBL 連 Zavicefta 都能水解。"),
+P(4,"🦠","KPC K. pneumoniae","Zavicefta,Imipenem/Relebactam,Colistin,Tigecycline","Cefiderocol,Aztreonam/Avibactam"),
+P(4,"🦠","OXA-48 E. coli","Zavicefta,Colistin,Tigecycline","Cefiderocol,Aztreonam/Avibactam"),
+P(4,"🦠","AmpC C. freundii",`Cefepime,${CARB},Ciprofloxacin,${FQ.split(",")[0]},${AG}`,N4),
+P(4,"🦠","CRAB","Brosym,Amp/Sulb,Minocycline,Tigecycline,Colistin","Cefiderocol"),
+P(4,"🦠","Stenotrophomonas",`TMP/SMX,${TET},Tigecycline,Cefiderocol,Aztreonam/Avibactam`,"","","對所有 Carbapenem 天然抗藥。"),
+P(4,"🦠","Serratia",`Cefepime,TMP/SMX,Tigecycline,${AG},${CARB},Pip/Tazo,Ceftriaxone,Cefotaxime`,N4),
+P(4,"🦠","Elizabethkingia",`${TET},${FQ},TMP/SMX`),
+P(4,"🦠","Listeria","Ampicillin,Amoxicillin,Penicillin G,TMP/SMX","Meropenem,Amox/Clav,Amp/Sulb,Pip/Tazo,Linezolid","","Listeria 對所有頭孢菌素天然抗藥。"),
+P(4,"🪱","PJP 肺囊蟲","TMP/SMX",EC),
+P(4,"🪱","Entamoeba","Metronidazole"),
+P(4,"🦠","DTR-P. aeruginosa","Zerbaxa,Zavicefta,Imipenem/Relebactam,Colistin,Cefiderocol","","","難治型綠膿桿菌（DTR）需動用新型 β-lactam/抑制劑或 Cefiderocol。")];
+const ALL=[...new Set(PATH.flatMap(t=>[...t.o,...t.a,...t.x]))];
+const PN=["社區感染期","院內抗藥期","免疫低下期","ICU 終極風暴"],LANES=[62,180,298],SKN={swap:"🔁",slow:"🐌",ast:"🧪",clear:"🔪"},KEYS={a:"swap",s:"slow",d:"ast",f:"clear"};
+const ITEMS=[["swap","🔁 緊急調藥",120,"重洗手上彈藥"],["slow","🐌 免疫強化",180,"全場減速 6 秒"],["ast","🧪 藥敏報告",220,"10 秒顯示首選藥"],["hp","💉 升壓灌水",()=>hpCost,"生命 +1（越買越貴）"],["clear","🔪 外科清瘡",350,"清除場上所有異獸"],["slot","📦 專案進口",800,"彈夾永久 4 格（限 1 次）"]];
+
+// ====== 遊戲狀態 ======
+const $=id=>document.getElementById(id),cv=$("cv"),cx=cv.getContext("2d"),W=360;let H=560;
+const pick=a=>a[Math.random()*a.length|0],shuf=a=>a.sort(()=>Math.random()-.5);
+let hp,score,merit,combo,phase,wave,slots,belt,hand,sel,en,pend,spT,shopT,shopOpen,slowT,astT,hpCost,sk,run,leak,stats,log,tm=0,last=0,fx=[],sig="",csig="";
+function rs(){H=Math.round(W*$("bf").clientHeight/$("bf").clientWidth);cv.height=H}
+addEventListener("resize",rs);rs();
+function newGame(){hp=3;score=merit=combo=0;phase=wave=1;slots=3;sel=-1;hpCost=300;sk={swap:0,slow:0,ast:0,clear:0};stats={opt:0,abu:0,ext:0,wr:0,leak:0,mc:0};log=[];slowT=astT=0;fx=[];run=true;bgm.currentTime=0;bgm.play().catch(()=>{});en=[];hand=Array(slots).fill(null);$("start").hidden=$("over").hidden=true;startWave();pop(180,H/2-60,"Phase 1："+PN[0],"#fbbf24");last=performance.now();requestAnimationFrame(loop)}
+function startWave(){leak=false;shopOpen=false;shopT=0;$("dr").hidden=true;
+const n=Math.min(12,wave+phase+1),pool=PATH.filter(t=>t.p<=phase),cur=pool.filter(t=>t.p==phase),h=hand.filter(Boolean);pend=[];belt=[];
+en.forEach(e=>{const i=h.indexOf(e.d);i>=0?h.splice(i,1):belt.push(e.d)});
+for(let i=0;i<n;i++){const t=Math.random()<.6?pick(cur):pick(pool),d=pick(t.o);pend.push({t,d});belt.push(d)}
+for(let i=0;i<(phase<3?2:1);i++)belt.push(pick(ALL));
+shuf(belt);fill();spT=1}
+function fill(){for(let i=0;i<slots;i++)if(!hand[i]&&belt.length)hand[i]=belt.shift()}
+function freeLane(){const f=[0,1,2].filter(l=>!en.some(e=>e.ln==l&&e.y<85));return f.length?pick(f):-1}
+function nextWave(){wave++;if(wave>5&&phase<4){phase++;wave=1;pop(180,H/2-60,`Phase ${phase}：${PN[phase-1]}`,"#fbbf24")}startWave()}
+
+function loop(t){if(!run)return;const dt=Math.min(.05,(t-last)/1000);last=t;update(dt);draw(dt);ui();requestAnimationFrame(loop)}
+function update(dt){tm+=dt;slowT=Math.max(0,slowT-dt);astT=Math.max(0,astT-dt);
+const v=(7+phase*3+wave*.75)*(slowT>0?.5:1);
+if(pend.length){spT-=dt;if(spT<=0){const k=1+(Math.random()<.35)+(phase>1&&Math.random()<.2);
+for(let j=0;j<k&&pend.length;j++){const ln=freeLane();if(ln<0)break;const e=pend.shift();Object.assign(e,{x:LANES[ln],y:-30,ln,ph:Math.random()*6});en.push(e)}
+spT=Math.max(1,3.4-phase*.35-wave*.1)}}
+else if(!shopOpen){shopOpen=true;shopT=20;if(!leak){merit+=50;pop(180,H/2,"🛡️ 完美防守 +50戰功","#38bdf8")}}
+for(const e of en)e.y+=v*dt;
+for(const e of en.filter(e=>e.y>H-8)){sfx("hit");hp--;combo=0;leak=true;stats.leak++;note(e.t,null,"missed");pop(e.x,H-40,"💥 -1 ❤️","#f87171")}
+en=en.filter(e=>e.y<=H-8);if(hp<=0)return end();
+if(shopOpen){shopT-=dt;if(shopT<=0)nextWave()}}
+
+function fire(e){const d=hand[sel],t=e.t,tier=t.o.includes(d)?0:t.a.includes(d)?1:t.x.includes(d)?2:3;
+if(tier==3){combo=0;stats.wr++;note(t,d,"wrong");pop(e.x,e.y,"❌ 無效（Cover 不到）","#f87171");sel=-1;return}
+const g=Math.round(100*[1,.5,.2][tier]*(1+(phase-1)*.25)*(1+Math.floor(combo/4)*.5));score+=g;
+if(tier==0){sfx("kill");stats.opt++;merit+=combo>=5?40:30;combo++;pop(e.x,e.y,"🎯 精準 +"+g,"#34d399")}
+else{sfx(tier==1?"abuse":"ext");tier==1?stats.abu++:stats.ext++;note(t,d,tier==1?"abuse":"ext");const m=tier==1?"⚠️ 藥物濫用！":"🚨 極度濫用後線王牌！",c=tier==1?"#fbbf24":"#ef4444";
+pop(180,H/2-30,m,c);pop(e.x,e.y,"+"+g,c);$("fl").className=tier==1?"a":"x";setTimeout(()=>$("fl").className="",350)}
+stats.mc=Math.max(stats.mc,combo);en.splice(en.indexOf(e),1);hand[sel]=null;sel=-1;fill()}
+cv.addEventListener("pointerdown",ev=>{if(!run||sel<0)return;const r=cv.getBoundingClientRect(),x=(ev.clientX-r.left)*W/r.width,y=(ev.clientY-r.top)*H/r.height;
+for(const e of[...en].reverse())if(Math.abs(x-e.x)<62&&y>e.y-34&&y<e.y+48){fire(e);return}});
+function trash(){if(run&&sel>=0){hand[sel]=null;sel=-1;fill()}}
+function selSlot(i){if(run&&hand[i])sel=sel==i?-1:i}
+function note(t,d,type){const k=type+t.n+d;if(!log.some(l=>l.k==k))log.push({k,t,d,type})}
+function pop(x,y,s,c){fx.push({x,y,s,c,a:1.6})}
+
+// ====== 音樂與音效 ======
+const bgm=new Audio("tense_BGM.mp3");bgm.loop=true;bgm.volume=.45;let muted=false,ac=null;
+try{muted=localStorage.mdMute=="1"}catch(e){}
+function applyMute(){bgm.muted=muted;$("mu").textContent=muted?"🔇":"🔊"}
+$("mu").onclick=()=>{muted=!muted;try{localStorage.mdMute=muted?"1":"0"}catch(e){}applyMute()};applyMute();
+document.addEventListener("visibilitychange",()=>{if(document.hidden)bgm.pause();else if(run)bgm.play().catch(()=>{})});
+const SFX={kill:["sine",660,990,.12,.25],abuse:["square",330,220,.3,.12],ext:["sawtooth",220,110,.5,.2],hit:["sawtooth",140,45,.4,.35]};
+function sfx(k){if(muted)return;try{ac=ac||new AudioContext();ac.resume();const [w,f0,f1,d,v]=SFX[k],t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();
+o.type=w;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d+.05);
+o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.1)}catch(e){}}
+// ====== 補給室與技能 ======
+const cost=i=>typeof i[2]=="function"?i[2]():i[2];
+function renderShop(){$("dr").innerHTML="<b>🏥 戰術補給室</b>"+ITEMS.filter(i=>!(i[0]=="slot"&&slots>3)).map(i=>`<div class="it"><span>${i[1]}<small>${i[3]}</small></span><button data-k="${i[0]}" data-c="${cost(i)}">${cost(i)}</button></div>`).join("")}
+function buy(k){const it=ITEMS.find(i=>i[0]==k),c=cost(it);if(merit<c)return;merit-=c;
+if(k=="hp"){hp++;hpCost+=100}else if(k=="slot"){slots=4;hand.push(null);fill()}else sk[k]++;renderShop()}
+function use(k){if(!run||!sk[k])return;sk[k]--;
+if(k=="swap"){belt.push(...hand.filter(Boolean));hand.fill(null);shuf(belt);fill();sel=-1}
+else if(k=="slow")slowT=6;else if(k=="ast")astT=10;
+else{for(const e of en){let i=hand.indexOf(e.d);if(i>=0)hand[i]=null;else if((i=belt.indexOf(e.d))>=0)belt.splice(i,1)}en=[];fill();sel=-1}}
+$("tab").onclick=()=>{if(shopOpen){$("dr").hidden=!$("dr").hidden;if(!$("dr").hidden)renderShop()}};
+$("dr").onclick=e=>{const b=e.target.closest("button");if(b&&!b.disabled)buy(b.dataset.k)};
+$("chips").onclick=e=>{const c=e.target.closest("[data-k]");if(c)use(c.dataset.k)};
+$("slots").onclick=e=>{const c=e.target.closest("[data-i]");if(c)selSlot(+c.dataset.i)};
+$("tr").onclick=trash;
+addEventListener("keydown",e=>{const k=e.key.toLowerCase();if("1234".includes(k)&&k)selSlot(+k-1);else if(k=="q")trash();else if(KEYS[k])use(KEYS[k])});
+
+// ====== 繪圖 ======
+const COL=t=>t.i=="🦠"?["#10b981","#d97706","#ef4444","#b91c1c"][t.p-1]:{"🍄":"#9333ea","🧬":"#db2777","🪱":"#0f766e"}[t.i];
+function beast(e){const c=COL(e.t),w=tm*5+e.ph;cx.save();cx.translate(e.x,e.y);cx.strokeStyle=c;cx.lineWidth=3;
+for(let i=0;i<3;i++)for(const s of[-1,1]){const y=-12+i*14,q=Math.sin(w+i*1.3)*5;cx.beginPath();cx.moveTo(s*22,y);cx.lineTo(s*40,y+q+6);cx.stroke()}
+cx.fillStyle=c;cx.beginPath();cx.ellipse(0,0,30,24,0,0,7);cx.fill();cx.fillStyle="#0005";cx.beginPath();cx.ellipse(0,-2,19,13,0,0,7);cx.fill();
+for(const x of[-8,8]){cx.fillStyle="#fff";cx.beginPath();cx.arc(x,15,4,0,7);cx.fill();cx.fillStyle="#000";cx.beginPath();cx.arc(x,16,2,0,7);cx.fill()}
+cx.font="bold 11px sans-serif";cx.textAlign="center";const lb=e.t.i+" "+e.t.n,tw=cx.measureText(lb).width+8;
+cx.fillStyle="#000b";cx.fillRect(-tw/2,29,tw,16);cx.fillStyle="#fff";cx.fillText(lb,0,41);
+if(astT>0){cx.shadowColor="#000";cx.shadowBlur=4;cx.fillStyle="#fde047";cx.fillText("💊 "+e.t.o.slice(0,2).join(" / "),0,58);cx.shadowBlur=0}cx.restore()}
+function draw(dt){cx.clearRect(0,0,W,H);cx.fillStyle="#dc2626";cx.fillRect(0,H-6,W,6);en.forEach(beast);
+cx.font="bold 14px sans-serif";cx.textAlign="center";cx.shadowColor="#000";cx.shadowBlur=5;for(const f of fx){f.a-=dt;f.y-=28*dt;cx.globalAlpha=Math.min(1,f.a);cx.fillStyle=f.c;cx.fillText(f.s,f.x,f.y)}cx.globalAlpha=1;cx.shadowBlur=0;fx=fx.filter(f=>f.a>0)}
+function ui(){$("h1").textContent="❤️ "+hp;$("h2").textContent="🏆 "+score;$("h3").textContent="🎖️ "+merit;$("h4").textContent="🔥 "+combo;
+$("wv").textContent=`Phase ${phase} · Wave ${wave}｜本波剩餘敵軍 ${pend.length+en.length}（內:${en.length} 外:${pend.length}）`;
+$("am").textContent="剩餘彈藥 "+(belt.length+hand.filter(Boolean).length);$("nx").textContent="NEXT："+(belt[0]||"—");
+$("tab").className=shopOpen?"on":"";$("tab").textContent=shopOpen?`🏥補給室 ${Math.ceil(shopT)}s`:"補給室";
+if(!shopOpen)$("dr").hidden=true;document.querySelectorAll("#dr button").forEach(b=>b.disabled=merit<+b.dataset.c);
+const s=hand.join("|")+sel;if(s!=sig){sig=s;$("slots").innerHTML=hand.map((h,i)=>`<div class="mc${i==sel?" on":""}${h?"":" em"}" data-i="${i}"><i>${i+1}</i>${h?h.replace("/","/<wbr>"):"—"}</div>`).join("")}
+const c=JSON.stringify(sk);if(c!=csig){csig=c;$("chips").innerHTML=Object.keys(sk).filter(k=>sk[k]).map(k=>`<div class="ch" data-k="${k}">${SKN[k]}×${sk[k]} <i>${Object.keys(KEYS).find(x=>KEYS[x]==k).toUpperCase()}</i></div>`).join("")}}
+
+// ====== 詳解：讀取同資料夾的 details.txt（依「1. 名稱」編號，順序同題庫前 28 種） ======
+fetch("details.txt").then(r=>r.ok?r.text():Promise.reject()).then(tx=>{const sec=[];let c=null;
+for(const raw of tx.split(/\r?\n/)){const l=raw.trim();if(!l)continue;const m=l.match(/^(\d+)\.\s/);
+if(m){c=sec[+m[1]-1]=[];continue}if(/^P\d\s*[：:]/.test(l)){c=null;continue}if(c)c.push(l)}
+const esc=x=>x.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+PATH.forEach((t,i)=>{if(sec[i])t.det=sec[i].map(l=>`<p style="margin:3px 0${/首選與核心|體外敏感/.test(l)?";font-weight:700;color:#fbbf24":""}">${esc(l)}</p>`).join("")})}).catch(()=>{});
+// ====== 結算 ======
+const TT={wrong:["❌ 武器無效",""],abuse:["⚠️ 濫用","abuse"],ext:["🚨 極度濫用","ext"],missed:["💥 漏網之魚","missed"]};
+async function end(){run=false;bgm.pause();const n=stats.opt+stats.abu+stats.ext;
+$("res").innerHTML=[["總積分",score],["堅守",`Phase${phase}-Wave${wave}`],["最高連擊",stats.mc],["首選率",n?Math.round(stats.opt/n*100)+"%":"-"],["濫用/極度",stats.abu+"/"+stats.ext],["選錯/漏怪",stats.wr+"/"+stats.leak]].map(a=>`<div><small>${a[0]}</small><b>${a[1]}</b></div>`).join("");
+const grp=new Map();for(const l of log){if(!grp.has(l.t.n))grp.set(l.t.n,[]);grp.get(l.t.n).push(l)}
+$("lg").innerHTML=log.length?[...grp.values()].map(ls=>{const t=ls[0].t,c=ls.some(l=>l.type=="ext")?"ext":ls.some(l=>l.type=="wrong")?"":ls.some(l=>l.type=="abuse")?"abuse":"missed";
+return `<div class="mi ${c}"><b>${t.i} ${t.n}</b>${ls.map(l=>`<div>${TT[l.type][0]}${l.d?"："+l.d:""}</div>`).join("")}✅ 首選：${t.o.slice(0,7).join("、")}${t.g?"<br>💡 "+t.g:""}${t.det?`<details><summary>📖 完整詳解（點開閱讀）</summary>${t.det}</details>`:""}</div>`}).join(""):"🎉 零失誤、零濫用，完美的抗生素管理！";
+$("start").hidden=true;$("over").hidden=false;showTop()}
+async function showTop(){try{$("top").innerHTML="🏆 英雄榜 Top 5<br>"+((await topRank()).map((r,i)=>`${i+1}. ${r.name} — ${r.score}（${r.stage}）`).join("<br>")||"尚無紀錄")}catch(e){$("top").textContent="排行榜讀取失敗（請檢查 Firebase 設定與規則）"}}
+$("sv").onclick=async()=>{const name=($("nm").value.trim()||"無名戰士").slice(0,12);$("sv").disabled=true;
+try{await saveRank({name,score,stage:`Phase${phase}-Wave${wave}`,t:Date.now()});await showTop()}catch(e){$("top").textContent="登錄失敗（請檢查 Firebase 規則）"}}
+$("go").onclick=$("again").onclick=()=>{$("sv").disabled=false;newGame()};
+$("home").onclick=()=>{$("over").hidden=true;$("start").hidden=false};
+</script></body></html>
